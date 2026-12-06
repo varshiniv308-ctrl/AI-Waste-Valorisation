@@ -345,3 +345,137 @@ def test_rice_husk_stratified_yields_nano_traceability_ml_gating_and_reproducibi
         ml_report_path=paths["ml_report"],
     )
     assert custom["ranked_comparison"]["scoring_weights"]["feedstock_compatibility"] == 0.90
+
+
+def test_decision_support_uses_only_relevant_and_pathway_specific_literature(tmp_path: Path) -> None:
+    from waste_val.research_rag import DocumentChunk, IngestedDocument, ResearchEvidenceIndex
+
+    paths = _setup_synthetic_workspace(tmp_path)
+
+    docs = [
+        IngestedDocument(
+            filename="onion_antioxidant.md",
+            relative_path="onion_antioxidant.md",
+            file_type="md",
+            status="ok",
+            total_pages=None,
+            readable_pages=1,
+            total_characters=120,
+            title="Quercetin and antioxidant extraction from onion peel",
+            doi="10.1000/onion.antiox",
+            evidence_level="Abstract-only; full text not established",
+        ),
+        IngestedDocument(
+            filename="banana_insect.md",
+            relative_path="banana_insect.md",
+            file_type="md",
+            status="ok",
+            total_pages=None,
+            readable_pages=1,
+            total_characters=120,
+            title="Banana stem weevil infestation in plantations",
+            doi="10.1000/banana.weevil",
+            evidence_level="Abstract-only; full text not established",
+        ),
+        IngestedDocument(
+            filename="bagasse_ferm.md",
+            relative_path="bagasse_ferm.md",
+            file_type="md",
+            status="ok",
+            total_pages=None,
+            readable_pages=1,
+            total_characters=120,
+            title="Enzymatic hydrolysis and bioethanol fermentation of sugarcane bagasse",
+            doi="10.1000/bagasse.ferm",
+            evidence_level="Abstract-only; full text not established",
+        ),
+    ]
+    chunks = [
+        DocumentChunk(
+            chunk_id="onion#c0",
+            source_filename="onion_antioxidant.md",
+            source_path="onion_antioxidant.md",
+            file_type="md",
+            page_number=None,
+            chunk_index_on_page=0,
+            text="Onion peel waste was extracted with ethanol-water to recover quercetin and phenolic antioxidants.",
+            document_title="Quercetin and antioxidant extraction from onion peel",
+            doi="10.1000/onion.antiox",
+            evidence_level="Abstract-only; full text not established",
+        ),
+        DocumentChunk(
+            chunk_id="banana#c0",
+            source_filename="banana_insect.md",
+            source_path="banana_insect.md",
+            file_type="md",
+            page_number=None,
+            chunk_index_on_page=0,
+            text="Insect larvae and banana stem weevil pests caused severe infestation in banana stem crops.",
+            document_title="Banana stem weevil infestation in plantations",
+            doi="10.1000/banana.weevil",
+            evidence_level="Abstract-only; full text not established",
+        ),
+        DocumentChunk(
+            chunk_id="bagasse#c0",
+            source_filename="bagasse_ferm.md",
+            source_path="bagasse_ferm.md",
+            file_type="md",
+            page_number=None,
+            chunk_index_on_page=0,
+            text="Sugarcane bagasse underwent enzymatic hydrolysis and bioethanol fermentation.",
+            document_title="Enzymatic hydrolysis and bioethanol fermentation of sugarcane bagasse",
+            doi="10.1000/bagasse.ferm",
+            evidence_level="Abstract-only; full text not established",
+        ),
+    ]
+    rag_index = ResearchEvidenceIndex(documents=docs, chunks=chunks)
+
+    # 1. Onion peel antioxidant paper must NOT support Gasification, HTL, HTC, etc.
+    onion_rep = evaluate_waste_valorisation(
+        WasteInput(material_name="Onion peel", category="Food waste"),
+        dataset1_path=paths["ds1_csv"],
+        exp_summary_path=paths["exp_json"],
+        discovered_dir=paths["lit_dir"],
+        extraction_report_path=paths["extraction_json"],
+        nano_evidence_path=paths["nano_csv"],
+        ml_model_path=paths["model_path"],
+        ml_report_path=paths["ml_report"],
+        rag_index=rag_index,
+    )
+    onion_table = {r["Pathway"]: r for r in onion_rep["ranked_comparison"]["comparison_table"]}
+    for p_name in ["Gasification", "Hydrothermal liquefaction (HTL)", "Hydrothermal carbonization (HTC)", "Pyrolysis"]:
+        assert onion_table[p_name]["Literature evidence"] == "No matching local literature passages"
+
+    # 2. Banana stem insect study must be completely excluded from all pathways and references
+    banana_rep = evaluate_waste_valorisation(
+        WasteInput(material_name="Banana stem", category="Agricultural residue"),
+        dataset1_path=paths["ds1_csv"],
+        exp_summary_path=paths["exp_json"],
+        discovered_dir=paths["lit_dir"],
+        extraction_report_path=paths["extraction_json"],
+        nano_evidence_path=paths["nano_csv"],
+        ml_model_path=paths["model_path"],
+        ml_report_path=paths["ml_report"],
+        rag_index=rag_index,
+    )
+    for row in banana_rep["ranked_comparison"]["comparison_table"]:
+        assert row["Literature evidence"] == "No matching local literature passages"
+    assert "10.1000/banana.weevil" not in {ref.get("doi_or_url") for ref in banana_rep["source_references"]}
+
+    # 3. Sugarcane bagasse fermentation paper supports Enzymatic conversion & Fermentation ONLY
+    bagasse_rep = evaluate_waste_valorisation(
+        WasteInput(material_name="Sugarcane bagasse", category="Agricultural residue"),
+        dataset1_path=paths["ds1_csv"],
+        exp_summary_path=paths["exp_json"],
+        discovered_dir=paths["lit_dir"],
+        extraction_report_path=paths["extraction_json"],
+        nano_evidence_path=paths["nano_csv"],
+        ml_model_path=paths["model_path"],
+        ml_report_path=paths["ml_report"],
+        rag_index=rag_index,
+    )
+    bagasse_table = {r["Pathway"]: r for r in bagasse_rep["ranked_comparison"]["comparison_table"]}
+    assert "Enzymatic hydrolysis" in bagasse_table["Enzymatic conversion"]["Literature evidence"]
+    assert "bioethanol fermentation" in bagasse_table["Fermentation"]["Literature evidence"]
+    assert bagasse_table["Gasification"]["Literature evidence"] == "No matching local literature passages"
+    assert bagasse_table["Hydrothermal carbonization (HTC)"]["Literature evidence"] == "No matching local literature passages"

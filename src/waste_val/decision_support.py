@@ -30,6 +30,7 @@ import pandas as pd
 from waste_val.data_validator import _is_whitespace_str, _safe_float, validate_csv_file
 from waste_val.material_evidence_extraction import (
     _contains_material_phrase,
+    _strip_non_research_lines,
     material_is_supported,
 )
 from waste_val.ml_pipeline import CATEGORICAL_FEATURES, NUMERIC_FEATURES
@@ -40,7 +41,13 @@ from waste_val.nanotechnology_assessment import (
     scan_discovered_abstracts,
     validate_evidence as validate_nano_evidence,
 )
-from waste_val.research_discovery import clean_text, normalize_doi
+from waste_val.research_discovery import (
+    _contains_material,
+    assess_pathway_relevance,
+    assess_record_relevance,
+    clean_text,
+    normalize_doi,
+)
 from waste_val.research_rag import ResearchEvidenceIndex, query_research_evidence
 from waste_val.schemas import MLSuitabilityReport, ProvenanceTag
 
@@ -668,7 +675,20 @@ def _collect_literature_evidence(
             )
             hits: list[dict[str, Any]] = []
             for item in res.evidence_items:
-                if not material_is_supported(material_name, item.supporting_passage):
+                cleaned_body = _strip_non_research_lines(item.supporting_passage)
+                if not (
+                    material_is_supported(material_name, item.supporting_passage)
+                    or _contains_material(cleaned_body, material_name)
+                ):
+                    continue
+                candidate_paper = {
+                    "title": item.document_title or item.source_document or "",
+                    "abstract": cleaned_body,
+                    "publication_type": "article",
+                }
+                if not assess_record_relevance(candidate_paper, material_name)["is_relevant"]:
+                    continue
+                if not assess_pathway_relevance(candidate_paper, p_name)["is_pathway_relevant"]:
                     continue
                 hits.append({
                     "document_title": item.document_title or item.source_document,
@@ -701,10 +721,21 @@ def _collect_literature_evidence(
                 for dim in mat_res.get("research_dimensions", []):
                     for ev in dim.get("evidence", []):
                         passage = clean_text(ev.get("supporting_passage"))
-                        if not material_is_supported(material_name, passage):
+                        cleaned_body = _strip_non_research_lines(passage)
+                        if not (
+                            material_is_supported(material_name, passage)
+                            or _contains_material(cleaned_body, material_name)
+                        ):
                             continue
-                        for p_name, kw in pathway_keywords.items():
-                            if any(w.lower() in passage.lower() for w in kw.split()):
+                        candidate_paper = {
+                            "title": ev.get("document_title") or ev.get("source_document") or "",
+                            "abstract": cleaned_body,
+                            "publication_type": "article",
+                        }
+                        if not assess_record_relevance(candidate_paper, material_name)["is_relevant"]:
+                            continue
+                        for p_name in pathway_keywords:
+                            if assess_pathway_relevance(candidate_paper, p_name)["is_pathway_relevant"]:
                                 by_pathway.setdefault(p_name, []).append({
                                     "document_title": ev.get("document_title") or ev.get("source_document"),
                                     "doi": ev.get("doi"),
@@ -745,6 +776,14 @@ def _collect_nano_evidence_for_material(
         r for r in scanned_leads
         if r.get("material_supported_in_abstract")
         and _contains_material_phrase(clean_text(r.get("associated_waste_feedstock")).lower(), material_name.lower())
+        and assess_record_relevance(
+            {
+                "title": r.get("source_title", ""),
+                "abstract": r.get("abstract", ""),
+                "publication_type": "article",
+            },
+            material_name,
+        )["is_relevant"]
     ]
 
     return {

@@ -172,3 +172,29 @@ def test_export_helpers_and_session_rag_index() -> None:
     )
     assert len(combined.documents) == 1
     assert combined.documents[0].evidence_level == "Abstract-only; full text not established"
+
+
+def test_discovery_page_rejects_abc_and_empty_queries() -> None:
+    at = AppTest.from_file(str(APP_PATH), default_timeout=60)
+    at.run()
+    at.sidebar.radio[0].set_value("AI Research Discovery and Evidence").run()
+
+    mat_input = [ti for ti in at.text_input if ti.label == "Waste material to search"][0]
+    mat_input.set_value("ABC")
+    disc_btn = [b for b in at.button if "Discover Literature" in b.label][0]
+    disc_btn.click().run()
+
+    assert len(at.exception) == 0
+    assert at.session_state["live_discovery_records"] == []
+    assert any("No sufficiently relevant scholarly evidence found for this material." in w.value for w in at.warning)
+    metrics_map = {m.label: m.value for m in at.metric}
+    assert metrics_map.get("Total Retrieved") == "0"
+    assert metrics_map.get("Validated Relevant") == "0"
+
+    mat_input = [ti for ti in at.text_input if ti.label == "Waste material to search"][0]
+    mat_input.set_value("   ")
+    disc_btn = [b for b in at.button if "Discover Literature" in b.label][0]
+    disc_btn.click().run()
+
+    assert len(at.exception) == 0
+    assert any("Please enter a valid waste material name to search." in w.value for w in at.warning)

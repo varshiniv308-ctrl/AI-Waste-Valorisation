@@ -37,7 +37,11 @@ from waste_val.decision_support import (
     validate_and_characterise_waste,
 )
 from waste_val.nanotechnology_assessment import build_assessment as build_nano_assessment
-from waste_val.research_discovery import discover_research
+from waste_val.research_discovery import (
+    NO_RELEVANT_EVIDENCE_MESSAGE,
+    discover_research,
+    discover_research_with_diagnostics,
+)
 from waste_val.research_rag import (
     RESEARCH_THEMES,
     DocumentChunk,
@@ -379,6 +383,8 @@ def _init_session_state() -> None:
         st.session_state["live_discovery_records"] = []
     if "live_discovery_material" not in st.session_state:
         st.session_state["live_discovery_material"] = ""
+    if "live_discovery_diagnostics" not in st.session_state:
+        st.session_state["live_discovery_diagnostics"] = None
     if "decision_report" not in st.session_state:
         st.session_state["decision_report"] = None
     if "status_banner" not in st.session_state:
@@ -1108,54 +1114,114 @@ elif selected_page == "AI Research Discovery and Evidence":
 
         if st.button("Discover Literature (OpenAlex + Crossref)", type="primary"):
             if not search_mat.strip():
-                st.warning("Enter a waste material name to search.")
+                st.session_state["live_discovery_records"] = []
+                st.session_state["live_discovery_material"] = ""
+                st.session_state["live_discovery_diagnostics"] = {
+                    "material": "",
+                    "query_valid": False,
+                    "query_validation_reason": "Please enter a valid waste material name to search.",
+                    "retrieved_count": 0,
+                    "validated_relevant_count": 0,
+                    "excluded_count": 0,
+                    "relevant_records": [],
+                    "excluded_records": [],
+                    "source_errors": [],
+                    "message": NO_RELEVANT_EVIDENCE_MESSAGE,
+                }
+                st.session_state["decision_report"] = None
+                st.warning("Please enter a valid waste material name to search.")
             else:
                 try:
-                    found = discover_research(search_mat.strip(), max_results=max_res, save_outputs=False)
+                    diag = discover_research_with_diagnostics(search_mat.strip(), max_results=max_res, save_outputs=False)
+                    found = diag["relevant_records"]
                     st.session_state["live_discovery_records"] = found
-                    st.session_state["live_discovery_material"] = search_mat.strip()
+                    st.session_state["live_discovery_material"] = diag["material"]
+                    st.session_state["live_discovery_diagnostics"] = diag
                     st.session_state["decision_report"] = None
                     if found:
-                        st.success(f"Retrieved {len(found)} material-relevant record(s) for '{search_mat.strip()}' (decision-support index refreshed).")
-                    else:
-                        st.info(
-                            f"No matching records returned for '{search_mat.strip()}'. "
-                            "This may reflect network unavailability, API errors, or search terms — it does not prove research is absent."
+                        st.success(
+                            f"Retrieved {diag['retrieved_count']} unique record(s); "
+                            f"validated {len(found)} material-relevant record(s) for '{diag['material']}' "
+                            f"({diag['excluded_count']} excluded as irrelevant)."
                         )
+                    else:
+                        st.warning(NO_RELEVANT_EVIDENCE_MESSAGE)
                 except Exception as exc:
                     st.warning(f"Discovery failed gracefully: {exc}")
 
         live_recs = st.session_state.get("live_discovery_records", [])
-        if live_recs:
+        live_diag = st.session_state.get("live_discovery_diagnostics")
+        if live_diag is not None:
+            st.subheader(f"Live Discovery Results: {st.session_state.get('live_discovery_material', '') or 'Invalid Query'}")
+            abs_cnt = sum(1 for r in live_recs if str(r.get("abstract") or "").strip())
+            meta_cnt = len(live_recs) - abs_cnt
+            rc1, rc2, rc3, rc4, rc5 = st.columns(5)
+            rc1.metric("Total Retrieved", int(live_diag.get("retrieved_count", 0)))
+            rc2.metric("Validated Relevant", len(live_recs))
+            rc3.metric("Excluded (Irrelevant)", int(live_diag.get("excluded_count", 0)))
+            rc4.metric("Abstract-Only", abs_cnt)
+            rc5.metric("Metadata-Only", meta_cnt)
+
+            if not live_diag.get("query_valid", True) and live_diag.get("query_validation_reason"):
+                st.info(f"Input validation: {live_diag['query_validation_reason']}")
+            if live_diag.get("source_errors"):
+                st.caption("Source warnings: " + "; ".join(live_diag["source_errors"]))
+
+            if live_recs:
+                live_df = pd.DataFrame(live_recs)
+                if "relevant_pathways" in live_df.columns:
+                    live_df["relevant_pathways"] = live_df["relevant_pathways"].apply(
+                        lambda p: ", ".join(p) if isinstance(p, list) and p else "General valorization only"
+                    )
+                cols_show = [c for c in ["title", "year", "source", "doi", "evidence_level", "full_text_status", "relevant_pathways", "relevance_score"] if c in live_df.columns]
+                st.dataframe(live_df[cols_show], width="stretch", hide_index=True)
+
+                for rec in live_recs:
+                    ev_lvl = str(rec.get("evidence_level") or "Evidence level unverified")
+                    ft_stat = str(rec.get("full_text_status") or "Full text not established")
+                    doi_val = str(rec.get("doi") or "").strip()
+                    doi_link = f"https://doi.org/{doi_val}" if doi_val and not doi_val.startswith("http") else doi_val
+                    badge_cls = "badge-amber" if "abstract" in ev_lvl.lower() or "metadata" in ev_lvl.lower() else "badge-green"
+                    pathways_list = rec.get("relevant_pathways") or []
+                    pathway_badge = (
+                        f"Pathways: {', '.join(pathways_list)}"
+                        if pathways_list
+                        else "General valorization / compound recovery only"
+                    )
+                    with st.expander(f"{rec.get('title')} ({rec.get('year') or 'n.d.'}) — {ev_lvl}"):
+                        st.markdown(
+                            f'<span class="{badge_cls}">{ev_lvl}</span> '
+                            f'<span class="badge-purple">{ft_stat}</span> '
+                            f'<span class="badge-green">{pathway_badge}</span>',
+                            unsafe_allow_html=True,
+                        )
+                        if doi_link:
+                            st.markdown(f"**DOI / Link:** [{doi_val}]({doi_link}) | **Authors:** {rec.get('authors') or 'Unavailable'}")
+                        else:
+                            st.write(f"**DOI:** Unavailable | **Authors:** {rec.get('authors') or 'Unavailable'}")
+                        if rec.get("matched_domain_terms"):
+                            st.caption("Matched valorization context: " + ", ".join(rec["matched_domain_terms"][:8]))
+                        st.write(rec.get("abstract") or "Metadata-only record (no abstract returned).")
+            else:
+                st.info(
+                    f"{NO_RELEVANT_EVIDENCE_MESSAGE} "
+                    "Retrieved records without material-specific waste-valorization evidence are excluded from RAG and decision support."
+                )
+
+            if live_diag.get("excluded_records"):
+                with st.expander(f"Excluded Retrieved Records ({len(live_diag['excluded_records'])}) — Unverified Search Leads (Not Used as Evidence)"):
+                    st.dataframe(pd.DataFrame(live_diag["excluded_records"]), width="stretch", hide_index=True)
+        elif live_recs:
             st.subheader(f"Live Discovery Results: {st.session_state.get('live_discovery_material', '')}")
             abs_cnt = sum(1 for r in live_recs if str(r.get("abstract") or "").strip())
             meta_cnt = len(live_recs) - abs_cnt
             rc1, rc2, rc3 = st.columns(3)
-            rc1.metric("Records Found", len(live_recs))
+            rc1.metric("Validated Relevant", len(live_recs))
             rc2.metric("Abstract-Only Records", abs_cnt)
             rc3.metric("Metadata-Only Records", meta_cnt)
-
             live_df = pd.DataFrame(live_recs)
             cols_show = [c for c in ["title", "year", "source", "doi", "evidence_level", "full_text_status", "relevance_score"] if c in live_df.columns]
             st.dataframe(live_df[cols_show], width="stretch", hide_index=True)
-
-            for rec in live_recs:
-                ev_lvl = str(rec.get("evidence_level") or "Evidence level unverified")
-                ft_stat = str(rec.get("full_text_status") or "Full text not established")
-                doi_val = str(rec.get("doi") or "").strip()
-                doi_link = f"https://doi.org/{doi_val}" if doi_val and not doi_val.startswith("http") else doi_val
-                badge_cls = "badge-amber" if "abstract" in ev_lvl.lower() or "metadata" in ev_lvl.lower() else "badge-green"
-                with st.expander(f"{rec.get('title')} ({rec.get('year') or 'n.d.'}) — {ev_lvl}"):
-                    st.markdown(
-                        f'<span class="{badge_cls}">{ev_lvl}</span> '
-                        f'<span class="badge-purple">{ft_stat}</span>',
-                        unsafe_allow_html=True,
-                    )
-                    if doi_link:
-                        st.markdown(f"**DOI / Link:** [{doi_val}]({doi_link}) | **Authors:** {rec.get('authors') or 'Unavailable'}")
-                    else:
-                        st.write(f"**DOI:** Unavailable | **Authors:** {rec.get('authors') or 'Unavailable'}")
-                    st.write(rec.get("abstract") or "Metadata-only record (no abstract returned).")
         elif not discovery_csv_df.empty:
             st.subheader("Previously Saved Discovery Report")
             st.dataframe(discovery_csv_df, width="stretch", hide_index=True)
