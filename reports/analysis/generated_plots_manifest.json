@@ -1,0 +1,26 @@
+{
+  "01_biomass_hydrothermal_conversion": [
+    "reports\\analysis\\01_biomass_hydrothermal_conversion\\htl_dry_biooil_distribution.png",
+    "reports\\analysis\\01_biomass_hydrothermal_conversion\\htl_dry_biooil_by_family_boxplot.png",
+    "reports\\analysis\\01_biomass_hydrothermal_conversion\\htl_dry_temperature_vs_biooil.png",
+    "reports\\analysis\\01_biomass_hydrothermal_conversion\\htl_dry_correlation_heatmap.png"
+  ],
+  "02_food_waste_hydrothermal_conversion": [
+    "reports\\analysis\\02_food_waste_hydrothermal_conversion\\resume_missingness.png",
+    "reports\\analysis\\02_food_waste_hydrothermal_conversion\\provenance_and_method_breakdown.png"
+  ],
+  "03_food_waste_fermentation": [
+    "reports\\analysis\\03_food_waste_fermentation\\steady_state_outcomes_by_regime.png",
+    "reports\\analysis\\03_food_waste_fermentation\\kinetics_ethanol_trajectories.png"
+  ],
+  "04_food_waste_gasification": [
+    "reports\\analysis\\04_food_waste_gasification\\steam_rate_vs_gas_yield_with_anomalies.png",
+    "reports\\analysis\\04_food_waste_gasification\\temperature_vs_gas_yield_boxplot.png"
+  ],
+  "05_bio4africa_hydrochar_characterisation": [
+    "reports\\analysis\\05_bio4africa_hydrochar_characterisation\\hc_experimental_mass_yield_vs_temp.png",
+    "reports\\analysis\\05_bio4africa_hydrochar_characterisation\\ml_main_yield_distribution.png",
+    "reports\\analysis\\05_bio4africa_hydrochar_characterisation\\ml_main_correlation_heatmap.png",
+    "reports\\analysis\\05_bio4africa_hydrochar_characterisation\\ml_main_missingness.png"
+  ]
+}

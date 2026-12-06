@@ -1,0 +1,17 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Secrets & local env
+.env
+.streamlit/secrets.toml
+
+# Generated artifacts & large binaries
+.DS_Store
+Thumbs.db

@@ -1,0 +1,60 @@
+{
+    "target": "Hydrochar yield (%)",
+    "selected_model": "Extra Trees",
+    "feature_columns": [
+        "Feedstock type",
+        "Raw biomass",
+        "C_B",
+        "H_B",
+        "N_B",
+        "O_B",
+        "VM_B",
+        "FC_B",
+        "Ash_B",
+        "BW",
+        "T",
+        "RT"
+    ],
+    "excluded_post_conversion_columns": [
+        "C_h",
+        "H_h",
+        "N_h",
+        "O_h",
+        "S_h",
+        "VM_h",
+        "FC_h",
+        "Ash_h"
+    ],
+    "data_audit": {
+        "original_rows": 502,
+        "usable_rows": 474,
+        "excluded_incomplete_rows": 28,
+        "feedstock_groups": 46
+    },
+    "training_rows": 302,
+    "testing_rows": 172,
+    "training_feedstock_groups": 36,
+    "testing_feedstock_groups": 10,
+    "group_overlap": 0,
+    "model_results": [
+        {
+            "model": "Dummy baseline",
+            "MAE": 12.046026105036194,
+            "RMSE": 14.859753672009457,
+            "R2": -0.015922029585152764
+        },
+        {
+            "model": "Random Forest",
+            "MAE": 11.293846772391587,
+            "RMSE": 14.827573736564473,
+            "R2": -0.011526679944287466
+        },
+        {
+            "model": "Extra Trees",
+            "MAE": 9.880738617032717,
+            "RMSE": 12.85850887611584,
+            "R2": 0.23929131380929003
+        }
+    ],
+    "warning": "Single group holdout evaluation. Results are preliminary and do not establish generalisation to all feedstocks."
+}

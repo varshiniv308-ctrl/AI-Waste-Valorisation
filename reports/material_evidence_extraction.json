@@ -1,0 +1,1918 @@
+{
+    "project": "AI-Driven Food and Agricultural Waste Valorisation",
+    "engine": "Material-centred research evidence retrieval",
+    "retrieval_method": "TF-IDF retrieval with research-content material matching; retrieval metadata excluded from material matching",
+    "materials_analysed": 27,
+    "source_documents": 8,
+    "searchable_chunks": 20,
+    "materials_with_evidence": 1,
+    "materials_without_matching_evidence": 26,
+    "results": [
+        {
+            "material": "Apple chip pomace",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Apple chip pomace composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Apple chip pomace valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Apple chip pomace products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Apple chip pomace valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Apple chip pomace experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Apple chip pomace nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Apple juice pomace",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Apple juice pomace composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Apple juice pomace valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Apple juice pomace products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Apple juice pomace valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Apple juice pomace experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Apple juice pomace nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Apple waste",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Apple waste composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Apple waste valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Apple waste products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Apple waste valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Apple waste experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Apple waste nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Beet pulp",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Beet pulp composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Beet pulp valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Beet pulp products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Beet pulp valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Beet pulp experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Beet pulp nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Brewery waste",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Brewery waste composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Brewery waste valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Brewery waste products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Brewery waste valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Brewery waste experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Brewery waste nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Coffee waste",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Coffee waste composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Coffee waste valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Coffee waste products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Coffee waste valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Coffee waste experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Coffee waste nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Food waste",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Food waste composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Food waste valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Food waste products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Food waste valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Food waste experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Food waste nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Food waste digestate",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Food waste digestate composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Food waste digestate valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Food waste digestate products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Food waste digestate valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Food waste digestate experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Food waste digestate nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Grape pomace",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Grape pomace composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Grape pomace valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Grape pomace products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Grape pomace valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Grape pomace experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Grape pomace nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Olive pomace",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Olive pomace composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Olive pomace valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Olive pomace products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Olive pomace valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Olive pomace experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Olive pomace nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Orange pomace",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Orange pomace composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Orange pomace valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Orange pomace products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Orange pomace valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Orange pomace experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Orange pomace nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Rotten apple",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Rotten apple composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Rotten apple valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Rotten apple products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Rotten apple valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Rotten apple experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Rotten apple nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Sweet potato waste",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Sweet potato waste composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Sweet potato waste valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Sweet potato waste products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Sweet potato waste valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Sweet potato waste experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Sweet potato waste nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Tomato waste",
+            "category": "Food waste",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Tomato waste composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Tomato waste valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Tomato waste products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Tomato waste valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Tomato waste experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Tomato waste nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Banana stalk",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Banana stalk composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Banana stalk valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Banana stalk products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Banana stalk valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Banana stalk experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Banana stalk nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Corn stover",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Corn stover composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Corn stover valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Corn stover products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Corn stover valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Corn stover experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Corn stover nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Corncob",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Corncob composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Corncob valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Corncob products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Corncob valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Corncob experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Corncob nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Corncob residues",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Corncob residues composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Corncob residues valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Corncob residues products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Corncob residues valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Corncob residues experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Corncob residues nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Empty fruit bunches",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Empty fruit bunches composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Empty fruit bunches valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Empty fruit bunches products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Empty fruit bunches valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Empty fruit bunches experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Empty fruit bunches nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Maize straw",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Maize straw composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Maize straw valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Maize straw products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Maize straw valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Maize straw experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Maize straw nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Opuntia ficus-indica cladodes",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Opuntia ficus-indica cladodes composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Opuntia ficus-indica cladodes valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Opuntia ficus-indica cladodes products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Opuntia ficus-indica cladodes valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Opuntia ficus-indica cladodes experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Opuntia ficus-indica cladodes nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Tobacco stalk",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Tobacco stalk composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Tobacco stalk valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Tobacco stalk products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Tobacco stalk valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Tobacco stalk experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Tobacco stalk nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Wheat straw",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Wheat straw composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Wheat straw valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Wheat straw products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Wheat straw valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Wheat straw experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Wheat straw nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Rice husk",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Research evidence retrieved; verification required",
+            "total_evidence_items": 28,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Rice husk composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "Evidence retrieved; source verification required",
+                    "evidence_count": 5,
+                    "evidence": [
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "This study provides information on moisture content, bulk density, particle size, heating values, proximate analysis, ultimate analysis, ash composition, and ash fusibility characteristics for six rice husk varieties.",
+                            "source_document": "Physical_and_Thermochemical_Properties_of_Rice_Husk_s_doi_org_10_1080_00908319708908904.md",
+                            "page_number": null,
+                            "supporting_passage": "# Physical and Thermochemical Properties of Rice Husk **Material searched:** rice husk **Authors:** K. G. Mansaray; Abdel E Ghaly **Year:** 1997 **Discovery source:** OpenAlex **Journal/source title:** Energy Sources **DOI:** https://doi.org/10.1080/00908319708908904 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.1080/00908319708908904 ## Abstract Rice husk a major by-product of the rice milling industry, is one of the most commonly available lignocellulosic materials that can be converted to different types of fuels and chemical feedstocks through a variety of thermochemical conversion processes. Proper understanding of the physical and thermochemical properties of rice husk is necessary for the design of thermochemical conversion systems. This study provides information on moisture content, bulk density, particle size, heating values, proximate analysis, ultimate analysis, ash composition, and ash fusibility characteristics for six rice husk varieties. The moisture content ranged from 8·68 to 10·44%, and the bulk density ranged from 86 to 114 kg./ m3. The results showed excessive volatile release of",
+                            "relevance_score": 0.2866,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Full-text status not established",
+                            "finding": "The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash.",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as concentration of acid and weight percentage used in the mixture of rice husk and rice husk ash during organic leaching method were also compared. In this paper, citric acid (C6H8O7) was used for production of silica from rice husk and rice husk ash. Samples were characterized using Scanning Electron Microscopy (SEM), X-Ray Diffraction (XRD) and Energy Dispersive X-Ray Spectroscopy (EDEX). The result indicates that highest percentage silica of rice husk, rice husk ash and mixture between rice husk and rice husk ash after leaching has an amorphous structure. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document must be labelled as abstract-level evidence. Do not infer experimental methods, numerical results, or limitations that are not explicitly",
+                            "relevance_score": 0.2249,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J.",
+                            "source_document": "Effect_of_Rice_Husk_and_Rice_Husk_Ash_to_Properties_of_Bricks_oi_org_10_1016_j_proeng_2012_02_055.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J. Sutas; A. Mana; Lakkana Pitak **Year:** 2012 **Discovery source:** OpenAlex **Journal/source title:** Procedia Engineering **DOI:** https://doi.org/10.1016/j.proeng.2012.02.055 **Publication type:** conference-paper **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1016/j.proeng.2012.02.055 ## Abstract This research has aims to study effect between rice husk and rice husk ash to properties of bricks. Comparative adding between rice husk and rice husk ash were varied by 0 -10% by weight. The results showed that more adding rice husk less compressive strength and density of specimens. Otherwise the porosity increases when adding rice husk. By adding 2% of rice husk ash by weight is the best of bricks properties which 6.20 MPa of compressive strength, 1.68 g/cm3 of density, and 15.20% of water absorption. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document",
+                            "relevance_score": 0.2236,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; .",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; . . **Year:** 2018 **Discovery source:** Crossref **Journal/source title:** International Journal of Engineering and Technology **DOI:** 10.14419/ijet.v7i4.18.21906 **Publication type:** journal-article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.14419/ijet.v7i4.18.21906 ## Abstract Rice husk and rice husk ash are wastes found in agricultural industry. Rice husk contains over 70% of organic silica. Silica is used in industries such as functional filler for paints, plastics, rubber while silica sand is used in water filtration and agriculture. The organic silica could be extracted through various methods such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as",
+                            "relevance_score": 0.1909,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Full-text status not established",
+                            "finding": "and ash fusibility characteristics for six rice husk varieties.",
+                            "source_document": "Physical_and_Thermochemical_Properties_of_Rice_Husk_s_doi_org_10_1080_00908319708908904.md",
+                            "page_number": null,
+                            "supporting_passage": "and ash fusibility characteristics for six rice husk varieties. The moisture content ranged from 8·68 to 10·44%, and the bulk density ranged from 86 to 114 kg./ m3. The results showed excessive volatile release of over 60%, high ash content ranging from 15·30 to 24·60% (dry weight basis), and high silica content of the ash ranging from 90 to 97%. The lower heating values ranged from 13·24 to 16·20 MJ / kg (dry weight basis). The ash fusion temperatures of all the varieties were found to be over 1600°C. The differences in varietal characteristics have significant effects on the chemical properties of rice husk. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document must be labelled as abstract-level evidence. Do not infer experimental methods, numerical results, or limitations that are not explicitly stated in the abstract. Peer-review status and full-text availability have not been independently verified by this export.",
+                            "relevance_score": 0.1625,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        }
+                    ]
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Rice husk valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "Evidence retrieved; source verification required",
+                    "evidence_count": 5,
+                    "evidence": [
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "Rice husk contains over 70% of organic silica.",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; . . **Year:** 2018 **Discovery source:** Crossref **Journal/source title:** International Journal of Engineering and Technology **DOI:** 10.14419/ijet.v7i4.18.21906 **Publication type:** journal-article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.14419/ijet.v7i4.18.21906 ## Abstract Rice husk and rice husk ash are wastes found in agricultural industry. Rice husk contains over 70% of organic silica. Silica is used in industries such as functional filler for paints, plastics, rubber while silica sand is used in water filtration and agriculture. The organic silica could be extracted through various methods such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as",
+                            "relevance_score": 0.3264,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Full-text status not established",
+                            "finding": "The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash.",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as concentration of acid and weight percentage used in the mixture of rice husk and rice husk ash during organic leaching method were also compared. In this paper, citric acid (C6H8O7) was used for production of silica from rice husk and rice husk ash. Samples were characterized using Scanning Electron Microscopy (SEM), X-Ray Diffraction (XRD) and Energy Dispersive X-Ray Spectroscopy (EDEX). The result indicates that highest percentage silica of rice husk, rice husk ash and mixture between rice husk and rice husk ash after leaching has an amorphous structure. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document must be labelled as abstract-level evidence. Do not infer experimental methods, numerical results, or limitations that are not explicitly",
+                            "relevance_score": 0.3072,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J.",
+                            "source_document": "Effect_of_Rice_Husk_and_Rice_Husk_Ash_to_Properties_of_Bricks_oi_org_10_1016_j_proeng_2012_02_055.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J. Sutas; A. Mana; Lakkana Pitak **Year:** 2012 **Discovery source:** OpenAlex **Journal/source title:** Procedia Engineering **DOI:** https://doi.org/10.1016/j.proeng.2012.02.055 **Publication type:** conference-paper **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1016/j.proeng.2012.02.055 ## Abstract This research has aims to study effect between rice husk and rice husk ash to properties of bricks. Comparative adding between rice husk and rice husk ash were varied by 0 -10% by weight. The results showed that more adding rice husk less compressive strength and density of specimens. Otherwise the porosity increases when adding rice husk. By adding 2% of rice husk ash by weight is the best of bricks properties which 6.20 MPa of compressive strength, 1.68 g/cm3 of density, and 15.20% of water absorption. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document",
+                            "relevance_score": 0.2042,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Rice husk/rice husk ash as an alternative source of silica in ceramics: A review **Material searched:** rice husk **Authors:** Sk S.",
+                            "source_document": "Rice_husk_rice_husk_ash_as_an_alternative_source_of_silica_in_ceramics_A_re_i_org_10_1080_21870764_2018_1539210.md",
+                            "page_number": null,
+                            "supporting_passage": "# Rice husk/rice husk ash as an alternative source of silica in ceramics: A review **Material searched:** rice husk **Authors:** Sk S. Hossain; Lakshya Mathur; Pradip Kumar Roy **Year:** 2018 **Discovery source:** OpenAlex **Journal/source title:** Journal of Asian Ceramic Societies **DOI:** https://doi.org/10.1080/21870764.2018.1539210 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1080/21870764.2018.1539210 ## Abstract Use of waste or by-products from different industries and the agricultural sector has received increasing attention in the scientific, technology, ecological, economic and social spheres in recent years. Rice husk (RH) is a by-product of rice milling and rice husk ash (RHA) is generated by combustion in a separate boiler. Both RH and RHA are abundantly accessible in rice growing countries such as China, India, Brazil, the USA, and Southeast Asia. RH has therefore been recycled by burning it for energy production. This generates RHA, which contains a huge quantity (85–95%) of amorphous silica. Over the past two",
+                            "relevance_score": 0.1548,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Potential of Rice Husk and Rice Husk Ash for Phenol Removal in Aqueous Systems **Material searched:** rice husk **Authors:** Amir Hossein Mahvi; Afshin Maleki; Akbar Eslami **Year:** 2004 **Discovery source:** OpenAlex **Journal/source title:** American Jour",
+                            "source_document": "Potential_of_Rice_Husk_and_Rice_Husk_Ash_for_Phenol_Removal_in_Aqueous_Syst_doi_org_10_3844_ajassp_2004_321_326.md",
+                            "page_number": null,
+                            "supporting_passage": "# Potential of Rice Husk and Rice Husk Ash for Phenol Removal in Aqueous Systems **Material searched:** rice husk **Authors:** Amir Hossein Mahvi; Afshin Maleki; Akbar Eslami **Year:** 2004 **Discovery source:** OpenAlex **Journal/source title:** American Journal of Applied Sciences **DOI:** https://doi.org/10.3844/ajassp.2004.321.326 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.3844/ajassp.2004.321.326 ## Abstract The potential of rice husk and rice husk ash for phenol adsorption from aqueous solution was studied. Batch kinetics and isotherm studies were carried out under varying experimental conditions of contact time, phenol concentration, adsorbent dose and pH.Adsorption equilibrium of rice husk and rice husk ash was reached within 6 hours for phenolic concentration 150-500 µg/L and 3 hours for phenol concentration 500-1300 µg/L, respectively. Kinetics of adsorption obeyed a firstorder rate equation. The adsorption of phenol increases with increasing the solution pH value. The suitability of the Freundlich and Langmuir adsorption models of the equilibrium data was investigated",
+                            "relevance_score": 0.1425,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        }
+                    ]
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Rice husk products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "Evidence retrieved; source verification required",
+                    "evidence_count": 4,
+                    "evidence": [
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Full-text status not established",
+                            "finding": "The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash.",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as concentration of acid and weight percentage used in the mixture of rice husk and rice husk ash during organic leaching method were also compared. In this paper, citric acid (C6H8O7) was used for production of silica from rice husk and rice husk ash. Samples were characterized using Scanning Electron Microscopy (SEM), X-Ray Diffraction (XRD) and Energy Dispersive X-Ray Spectroscopy (EDEX). The result indicates that highest percentage silica of rice husk, rice husk ash and mixture between rice husk and rice husk ash after leaching has an amorphous structure. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document must be labelled as abstract-level evidence. Do not infer experimental methods, numerical results, or limitations that are not explicitly",
+                            "relevance_score": 0.2357,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; .",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; . . **Year:** 2018 **Discovery source:** Crossref **Journal/source title:** International Journal of Engineering and Technology **DOI:** 10.14419/ijet.v7i4.18.21906 **Publication type:** journal-article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.14419/ijet.v7i4.18.21906 ## Abstract Rice husk and rice husk ash are wastes found in agricultural industry. Rice husk contains over 70% of organic silica. Silica is used in industries such as functional filler for paints, plastics, rubber while silica sand is used in water filtration and agriculture. The organic silica could be extracted through various methods such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as",
+                            "relevance_score": 0.2329,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J.",
+                            "source_document": "Effect_of_Rice_Husk_and_Rice_Husk_Ash_to_Properties_of_Bricks_oi_org_10_1016_j_proeng_2012_02_055.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J. Sutas; A. Mana; Lakkana Pitak **Year:** 2012 **Discovery source:** OpenAlex **Journal/source title:** Procedia Engineering **DOI:** https://doi.org/10.1016/j.proeng.2012.02.055 **Publication type:** conference-paper **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1016/j.proeng.2012.02.055 ## Abstract This research has aims to study effect between rice husk and rice husk ash to properties of bricks. Comparative adding between rice husk and rice husk ash were varied by 0 -10% by weight. The results showed that more adding rice husk less compressive strength and density of specimens. Otherwise the porosity increases when adding rice husk. By adding 2% of rice husk ash by weight is the best of bricks properties which 6.20 MPa of compressive strength, 1.68 g/cm3 of density, and 15.20% of water absorption. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document",
+                            "relevance_score": 0.1735,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Bio-oil Production from Rice Husk Pyrolysis using NiO/Rice Husk Ash Catalyst **Material searched:** rice husk **Authors:** Arif Hidayat; Bachrun Sutrisno; Is Fatimah **Year:** 2026 **Discovery source:** Crossref **Journal/source title:** Not available **DOI:",
+                            "source_document": "Bio-oil_Production_from_Rice_Husk_Pyrolysis_using_NiO_Rice_Husk_Ash_Catalys_10_21203_rs_3_rs-9118135_v1.md",
+                            "page_number": null,
+                            "supporting_passage": "# Bio-oil Production from Rice Husk Pyrolysis using NiO/Rice Husk Ash Catalyst **Material searched:** rice husk **Authors:** Arif Hidayat; Bachrun Sutrisno; Is Fatimah **Year:** 2026 **Discovery source:** Crossref **Journal/source title:** Not available **DOI:** 10.21203/rs.3.rs-9118135/v1 **Publication type:** posted-content **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.21203/rs.3.rs-9118135/v1 ## Abstract Abstract The rice husk pyrolysis was studied using the NiO/RHA catalysts. The NiO/RHA catalysts were prepared by impregnating the nickel oxide as active components on RHA. The NiO/RHA catalyst characteristics were analyzed by nitrogen adsorption-desorption, X-Ray Diffraction (XRD), and Energy Dispersive X-Ray (EDX). The NiO/RHA catalyst was examined for the rice husk pyrolysis in the batch experiment. Several process variables i.e., temperature (400 to 600 °C), catalyst addition, nitrogen gas ﬂow rate (100 to 300 cm 3 /min), and heating rate (10 to 30°C/min) were investigated. The Gas Chromatography Mass Spectrometer (GC-MS) and FTIR analysis were carried out to determine the chemical compositions of liquid products. The experiment",
+                            "relevance_score": 0.1368,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        }
+                    ]
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Rice husk valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "Evidence retrieved; source verification required",
+                    "evidence_count": 5,
+                    "evidence": [
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Full-text status not established",
+                            "finding": "The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash.",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as concentration of acid and weight percentage used in the mixture of rice husk and rice husk ash during organic leaching method were also compared. In this paper, citric acid (C6H8O7) was used for production of silica from rice husk and rice husk ash. Samples were characterized using Scanning Electron Microscopy (SEM), X-Ray Diffraction (XRD) and Energy Dispersive X-Ray Spectroscopy (EDEX). The result indicates that highest percentage silica of rice husk, rice husk ash and mixture between rice husk and rice husk ash after leaching has an amorphous structure. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document must be labelled as abstract-level evidence. Do not infer experimental methods, numerical results, or limitations that are not explicitly",
+                            "relevance_score": 0.244,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; .",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; . . **Year:** 2018 **Discovery source:** Crossref **Journal/source title:** International Journal of Engineering and Technology **DOI:** 10.14419/ijet.v7i4.18.21906 **Publication type:** journal-article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.14419/ijet.v7i4.18.21906 ## Abstract Rice husk and rice husk ash are wastes found in agricultural industry. Rice husk contains over 70% of organic silica. Silica is used in industries such as functional filler for paints, plastics, rubber while silica sand is used in water filtration and agriculture. The organic silica could be extracted through various methods such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as",
+                            "relevance_score": 0.2351,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J.",
+                            "source_document": "Effect_of_Rice_Husk_and_Rice_Husk_Ash_to_Properties_of_Bricks_oi_org_10_1016_j_proeng_2012_02_055.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J. Sutas; A. Mana; Lakkana Pitak **Year:** 2012 **Discovery source:** OpenAlex **Journal/source title:** Procedia Engineering **DOI:** https://doi.org/10.1016/j.proeng.2012.02.055 **Publication type:** conference-paper **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1016/j.proeng.2012.02.055 ## Abstract This research has aims to study effect between rice husk and rice husk ash to properties of bricks. Comparative adding between rice husk and rice husk ash were varied by 0 -10% by weight. The results showed that more adding rice husk less compressive strength and density of specimens. Otherwise the porosity increases when adding rice husk. By adding 2% of rice husk ash by weight is the best of bricks properties which 6.20 MPa of compressive strength, 1.68 g/cm3 of density, and 15.20% of water absorption. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document",
+                            "relevance_score": 0.1651,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Bio-oil Production from Rice Husk Pyrolysis using NiO/Rice Husk Ash Catalyst **Material searched:** rice husk **Authors:** Arif Hidayat; Bachrun Sutrisno; Is Fatimah **Year:** 2026 **Discovery source:** Crossref **Journal/source title:** Not available **DOI:",
+                            "source_document": "Bio-oil_Production_from_Rice_Husk_Pyrolysis_using_NiO_Rice_Husk_Ash_Catalys_10_21203_rs_3_rs-9118135_v1.md",
+                            "page_number": null,
+                            "supporting_passage": "# Bio-oil Production from Rice Husk Pyrolysis using NiO/Rice Husk Ash Catalyst **Material searched:** rice husk **Authors:** Arif Hidayat; Bachrun Sutrisno; Is Fatimah **Year:** 2026 **Discovery source:** Crossref **Journal/source title:** Not available **DOI:** 10.21203/rs.3.rs-9118135/v1 **Publication type:** posted-content **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.21203/rs.3.rs-9118135/v1 ## Abstract Abstract The rice husk pyrolysis was studied using the NiO/RHA catalysts. The NiO/RHA catalysts were prepared by impregnating the nickel oxide as active components on RHA. The NiO/RHA catalyst characteristics were analyzed by nitrogen adsorption-desorption, X-Ray Diffraction (XRD), and Energy Dispersive X-Ray (EDX). The NiO/RHA catalyst was examined for the rice husk pyrolysis in the batch experiment. Several process variables i.e., temperature (400 to 600 °C), catalyst addition, nitrogen gas ﬂow rate (100 to 300 cm 3 /min), and heating rate (10 to 30°C/min) were investigated. The Gas Chromatography Mass Spectrometer (GC-MS) and FTIR analysis were carried out to determine the chemical compositions of liquid products. The experiment",
+                            "relevance_score": 0.1627,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "Mansaray; Abdel E Ghaly **Year:** 1997 **Discovery source:** OpenAlex **Journal/source title:** Energy Sources **DOI:** https://doi.org/10.1080/00908319708908904 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text no",
+                            "source_document": "Physical_and_Thermochemical_Properties_of_Rice_Husk_s_doi_org_10_1080_00908319708908904.md",
+                            "page_number": null,
+                            "supporting_passage": "# Physical and Thermochemical Properties of Rice Husk **Material searched:** rice husk **Authors:** K. G. Mansaray; Abdel E Ghaly **Year:** 1997 **Discovery source:** OpenAlex **Journal/source title:** Energy Sources **DOI:** https://doi.org/10.1080/00908319708908904 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.1080/00908319708908904 ## Abstract Rice husk a major by-product of the rice milling industry, is one of the most commonly available lignocellulosic materials that can be converted to different types of fuels and chemical feedstocks through a variety of thermochemical conversion processes. Proper understanding of the physical and thermochemical properties of rice husk is necessary for the design of thermochemical conversion systems. This study provides information on moisture content, bulk density, particle size, heating values, proximate analysis, ultimate analysis, ash composition, and ash fusibility characteristics for six rice husk varieties. The moisture content ranged from 8·68 to 10·44%, and the bulk density ranged from 86 to 114 kg./ m3. The results showed excessive volatile release of",
+                            "relevance_score": 0.1579,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        }
+                    ]
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Rice husk experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "Evidence retrieved; source verification required",
+                    "evidence_count": 4,
+                    "evidence": [
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Full-text status not established",
+                            "finding": "Do not infer experimental methods, numerical results, or limitations that are not explicitly",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as concentration of acid and weight percentage used in the mixture of rice husk and rice husk ash during organic leaching method were also compared. In this paper, citric acid (C6H8O7) was used for production of silica from rice husk and rice husk ash. Samples were characterized using Scanning Electron Microscopy (SEM), X-Ray Diffraction (XRD) and Energy Dispersive X-Ray Spectroscopy (EDEX). The result indicates that highest percentage silica of rice husk, rice husk ash and mixture between rice husk and rice husk ash after leaching has an amorphous structure. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document must be labelled as abstract-level evidence. Do not infer experimental methods, numerical results, or limitations that are not explicitly",
+                            "relevance_score": 0.2832,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "The results showed that more adding rice husk less compressive strength and density of specimens.",
+                            "source_document": "Effect_of_Rice_Husk_and_Rice_Husk_Ash_to_Properties_of_Bricks_oi_org_10_1016_j_proeng_2012_02_055.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J. Sutas; A. Mana; Lakkana Pitak **Year:** 2012 **Discovery source:** OpenAlex **Journal/source title:** Procedia Engineering **DOI:** https://doi.org/10.1016/j.proeng.2012.02.055 **Publication type:** conference-paper **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1016/j.proeng.2012.02.055 ## Abstract This research has aims to study effect between rice husk and rice husk ash to properties of bricks. Comparative adding between rice husk and rice husk ash were varied by 0 -10% by weight. The results showed that more adding rice husk less compressive strength and density of specimens. Otherwise the porosity increases when adding rice husk. By adding 2% of rice husk ash by weight is the best of bricks properties which 6.20 MPa of compressive strength, 1.68 g/cm3 of density, and 15.20% of water absorption. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document",
+                            "relevance_score": 0.2248,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; .",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; . . **Year:** 2018 **Discovery source:** Crossref **Journal/source title:** International Journal of Engineering and Technology **DOI:** 10.14419/ijet.v7i4.18.21906 **Publication type:** journal-article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.14419/ijet.v7i4.18.21906 ## Abstract Rice husk and rice husk ash are wastes found in agricultural industry. Rice husk contains over 70% of organic silica. Silica is used in industries such as functional filler for paints, plastics, rubber while silica sand is used in water filtration and agriculture. The organic silica could be extracted through various methods such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as",
+                            "relevance_score": 0.2203,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "Batch kinetics and isotherm studies were carried out under varying experimental conditions of contact time, phenol concentration, adsorbent dose and pH.Adsorption equilibrium of rice husk and rice husk ash was reached within 6 hours for phenolic concentration ",
+                            "source_document": "Potential_of_Rice_Husk_and_Rice_Husk_Ash_for_Phenol_Removal_in_Aqueous_Syst_doi_org_10_3844_ajassp_2004_321_326.md",
+                            "page_number": null,
+                            "supporting_passage": "# Potential of Rice Husk and Rice Husk Ash for Phenol Removal in Aqueous Systems **Material searched:** rice husk **Authors:** Amir Hossein Mahvi; Afshin Maleki; Akbar Eslami **Year:** 2004 **Discovery source:** OpenAlex **Journal/source title:** American Journal of Applied Sciences **DOI:** https://doi.org/10.3844/ajassp.2004.321.326 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.3844/ajassp.2004.321.326 ## Abstract The potential of rice husk and rice husk ash for phenol adsorption from aqueous solution was studied. Batch kinetics and isotherm studies were carried out under varying experimental conditions of contact time, phenol concentration, adsorbent dose and pH.Adsorption equilibrium of rice husk and rice husk ash was reached within 6 hours for phenolic concentration 150-500 µg/L and 3 hours for phenol concentration 500-1300 µg/L, respectively. Kinetics of adsorption obeyed a firstorder rate equation. The adsorption of phenol increases with increasing the solution pH value. The suitability of the Freundlich and Langmuir adsorption models of the equilibrium data was investigated",
+                            "relevance_score": 0.181,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        }
+                    ]
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Rice husk nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "Evidence retrieved; source verification required",
+                    "evidence_count": 5,
+                    "evidence": [
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Full-text status not established",
+                            "finding": "The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash.",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as concentration of acid and weight percentage used in the mixture of rice husk and rice husk ash during organic leaching method were also compared. In this paper, citric acid (C6H8O7) was used for production of silica from rice husk and rice husk ash. Samples were characterized using Scanning Electron Microscopy (SEM), X-Ray Diffraction (XRD) and Energy Dispersive X-Ray Spectroscopy (EDEX). The result indicates that highest percentage silica of rice husk, rice husk ash and mixture between rice husk and rice husk ash after leaching has an amorphous structure. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document must be labelled as abstract-level evidence. Do not infer experimental methods, numerical results, or limitations that are not explicitly",
+                            "relevance_score": 0.5495,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; .",
+                            "source_document": "Effect_of_C6H8O7_Concentration_on_Silica_Extraction_of_Rice_Husk_Rice_Husk_10_14419_ijet_v7i4_18_21906.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of C6H8O7 Concentration on Silica Extraction of Rice Husk, Rice Husk Ash and Mixture of Rice Husk With Rice Husk Ash Via Acid Leaching Process **Material searched:** rice husk **Authors:** Noratiqah Syahirah Mohd Zarib; Shahrulazam Abdullah; . . **Year:** 2018 **Discovery source:** Crossref **Journal/source title:** International Journal of Engineering and Technology **DOI:** 10.14419/ijet.v7i4.18.21906 **Publication type:** journal-article **Evidence level:** ABSTRACT ONLY **Full-text status:** Full text not established **Landing page:** https://doi.org/10.14419/ijet.v7i4.18.21906 ## Abstract Rice husk and rice husk ash are wastes found in agricultural industry. Rice husk contains over 70% of organic silica. Silica is used in industries such as functional filler for paints, plastics, rubber while silica sand is used in water filtration and agriculture. The organic silica could be extracted through various methods such as sol-gel method, purification and hydrothermal heat carrier. The focus of this paper is to analyse the effect of acid treatment of silica extraction of rice husk and rice husk ash. Parameters such as",
+                            "relevance_score": 0.4819,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J.",
+                            "source_document": "Effect_of_Rice_Husk_and_Rice_Husk_Ash_to_Properties_of_Bricks_oi_org_10_1016_j_proeng_2012_02_055.md",
+                            "page_number": null,
+                            "supporting_passage": "# Effect of Rice Husk and Rice Husk Ash to Properties of Bricks **Material searched:** rice husk **Authors:** J. Sutas; A. Mana; Lakkana Pitak **Year:** 2012 **Discovery source:** OpenAlex **Journal/source title:** Procedia Engineering **DOI:** https://doi.org/10.1016/j.proeng.2012.02.055 **Publication type:** conference-paper **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1016/j.proeng.2012.02.055 ## Abstract This research has aims to study effect between rice husk and rice husk ash to properties of bricks. Comparative adding between rice husk and rice husk ash were varied by 0 -10% by weight. The results showed that more adding rice husk less compressive strength and density of specimens. Otherwise the porosity increases when adding rice husk. By adding 2% of rice husk ash by weight is the best of bricks properties which 6.20 MPa of compressive strength, 1.68 g/cm3 of density, and 15.20% of water absorption. ## Evidence limitations This document contains an abstract, not verified full text. Any analysis based on this document",
+                            "relevance_score": 0.4632,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Potential of Rice Husk and Rice Husk Ash for Phenol Removal in Aqueous Systems **Material searched:** rice husk **Authors:** Amir Hossein Mahvi; Afshin Maleki; Akbar Eslami **Year:** 2004 **Discovery source:** OpenAlex **Journal/source title:** American Jour",
+                            "source_document": "Potential_of_Rice_Husk_and_Rice_Husk_Ash_for_Phenol_Removal_in_Aqueous_Syst_doi_org_10_3844_ajassp_2004_321_326.md",
+                            "page_number": null,
+                            "supporting_passage": "# Potential of Rice Husk and Rice Husk Ash for Phenol Removal in Aqueous Systems **Material searched:** rice husk **Authors:** Amir Hossein Mahvi; Afshin Maleki; Akbar Eslami **Year:** 2004 **Discovery source:** OpenAlex **Journal/source title:** American Journal of Applied Sciences **DOI:** https://doi.org/10.3844/ajassp.2004.321.326 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.3844/ajassp.2004.321.326 ## Abstract The potential of rice husk and rice husk ash for phenol adsorption from aqueous solution was studied. Batch kinetics and isotherm studies were carried out under varying experimental conditions of contact time, phenol concentration, adsorbent dose and pH.Adsorption equilibrium of rice husk and rice husk ash was reached within 6 hours for phenolic concentration 150-500 µg/L and 3 hours for phenol concentration 500-1300 µg/L, respectively. Kinetics of adsorption obeyed a firstorder rate equation. The adsorption of phenol increases with increasing the solution pH value. The suitability of the Freundlich and Langmuir adsorption models of the equilibrium data was investigated",
+                            "relevance_score": 0.3232,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        },
+                        {
+                            "provenance": "Published Research",
+                            "evidence_level": "Abstract-only; full text not established",
+                            "finding": "# Rice husk/rice husk ash as an alternative source of silica in ceramics: A review **Material searched:** rice husk **Authors:** Sk S.",
+                            "source_document": "Rice_husk_rice_husk_ash_as_an_alternative_source_of_silica_in_ceramics_A_re_i_org_10_1080_21870764_2018_1539210.md",
+                            "page_number": null,
+                            "supporting_passage": "# Rice husk/rice husk ash as an alternative source of silica in ceramics: A review **Material searched:** rice husk **Authors:** Sk S. Hossain; Lakshya Mathur; Pradip Kumar Roy **Year:** 2018 **Discovery source:** OpenAlex **Journal/source title:** Journal of Asian Ceramic Societies **DOI:** https://doi.org/10.1080/21870764.2018.1539210 **Publication type:** article **Evidence level:** ABSTRACT ONLY **Full-text status:** Open-access URL supplied; availability not verified **Landing page:** https://doi.org/10.1080/21870764.2018.1539210 ## Abstract Use of waste or by-products from different industries and the agricultural sector has received increasing attention in the scientific, technology, ecological, economic and social spheres in recent years. Rice husk (RH) is a by-product of rice milling and rice husk ash (RHA) is generated by combustion in a separate boiler. Both RH and RHA are abundantly accessible in rice growing countries such as China, India, Brazil, the USA, and Southeast Asia. RH has therefore been recycled by burning it for energy production. This generates RHA, which contains a huge quantity (85–95%) of amorphous silica. Over the past two",
+                            "relevance_score": 0.2995,
+                            "limitations": "Retrieved via TF-IDF lexical similarity only; verify experimental context and units in the original paper. Plain text/Markdown source has no PDF page numbers."
+                        }
+                    ]
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Sugarcane bagasse",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Sugarcane bagasse composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Sugarcane bagasse valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Sugarcane bagasse products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Sugarcane bagasse valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Sugarcane bagasse experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Sugarcane bagasse nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Sugarcane leaves",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Sugarcane leaves composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Sugarcane leaves valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Sugarcane leaves products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Sugarcane leaves valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Sugarcane leaves experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Sugarcane leaves nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        },
+        {
+            "material": "Sugarcane tops",
+            "category": "Agricultural residue",
+            "overall_evidence_status": "Evidence not available in current corpus",
+            "total_evidence_items": 0,
+            "research_dimensions": [
+                {
+                    "dimension": "composition",
+                    "query": "Sugarcane tops composition characteristics cellulose hemicellulose lignin moisture ash carbon nitrogen minerals physical properties",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valuable_compounds",
+                    "query": "Sugarcane tops valuable compounds chemical constituents silica phenolics organic acids sugars cellulose lignin minerals",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "potential_products",
+                    "query": "Sugarcane tops products biofuel bio-oil biogas biochar hydrochar silica biochemicals adsorbents materials",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "valorisation_routes",
+                    "query": "Sugarcane tops valorisation valorization applications recovery conversion fermentation pyrolysis hydrothermal gasification extraction",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "experimental_findings",
+                    "query": "Sugarcane tops experimental methodology conditions results yield performance characterisation measured findings limitations",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                },
+                {
+                    "dimension": "nanotechnology",
+                    "query": "Sugarcane tops nanotechnology nanoparticles nanomaterials nanocatalysts nanosilica nanocomposites nanostructures",
+                    "evidence_status": "No matching evidence found in current corpus",
+                    "evidence_count": 0,
+                    "evidence": []
+                }
+            ],
+            "interpretation_limitations": [
+                "Retrieved passages are source evidence, not independently verified scientific conclusions.",
+                "Abstract-only sources cannot establish full experimental methods or results.",
+                "Full-text status is not assumed unless explicitly established.",
+                "Missing evidence must not be interpreted as absence of scientific research.",
+                "Findings must not be transferred between different waste materials without supporting evidence.",
+                "TF-IDF retrieval identifies candidate passages and does not establish scientific validity.",
+                "Repeated passages from one source are not independent research studies.",
+                "AI-generated interpretation is not included in this retrieval-only extraction stage."
+            ]
+        }
+    ]
+}

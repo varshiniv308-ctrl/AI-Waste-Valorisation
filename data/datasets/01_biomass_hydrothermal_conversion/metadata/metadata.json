@@ -1,0 +1,1358 @@
+{
+  "title": "Biomass HTT/HTL Dataset",
+  "version": "1.0.0",
+  "description": "This dataset provides a unified, curated collection of experimental results on the hydrothermal conversion of lignocellulosic and lignin-rich biomass, including hydrothermal treatment (HTT), hydrothermal liquefaction (HTL), and related process variants. It comprises 3,693 experimental runs extracted from peer-reviewed literature spanning over 40 years (1982-2026), encompassing 145 features including feedstock composition, reaction conditions, product yields, and energy/carbon recovery metrics. The database covers diverse biomass feedstocks, reactor configurations, solvents, catalysts, temperatures (typically 200-400°C), residence times, and operating conditions, with all records normalized to consistent units and yield bases. The dataset includes comprehensive provenance tracking, quality-control flags, and documentation of imputed values. Beyond raw experimental data, it provides derived descriptors such as elemental ratios (O/C, H/C), lignocellulosic composition fractions, energy yields, carbon recoveries, and composite indicators (e.g., Lignin Readiness Index). With standardized schemas and column-level metadata, the dataset is designed to support machine-learning model development, comparative process analysis, life-cycle assessment (LCA) studies, and serves as a FAIR-compliant resource for the biomass conversion, sustainable chemistry, and digital chemistry communities.",
+  "license": "CC-BY-4.0",
+  "created": "2026-01-08",
+  "n_rows": 3693,
+  "n_columns": 145,
+  "year_range": [
+    1982,
+    2026
+  ],
+  "contact": {
+    "name": "Seifallah El Fetni",
+    "affiliation": "CTC gGmbH",
+    "email": ""
+  },
+  "keywords": [
+    "biomass",
+    "hydrothermal liquefaction",
+    "hydrothermal treatment",
+    "HTL",
+    "HTC",
+    "bio-oil",
+    "biochar",
+    "lignocellulosic biomass",
+    "lignin",
+    "machine learning",
+    "LCA"
+  ],
+  "column_groups": {
+    "char_properties": [
+      "Carbon_yield_char_pct",
+      "HHV_char_MJ_per_kg",
+      "C_char_wt_pct",
+      "H_char_wt_pct",
+      "O_char_wt_pct",
+      "N_char_wt_pct",
+      "S_char_wt_pct",
+      "O_C_char_molar",
+      "H_C_char_molar"
+    ],
+    "feedstock_identity": [
+      "Feedstock",
+      "Family_std"
+    ],
+    "feedstock_composition": [
+      "C_feed_wt_pct",
+      "H_feed_wt_pct",
+      "O_feed_wt_pct",
+      "N_feed_wt_pct",
+      "S_feed_wt_pct",
+      "Ash_feed_wt_pct",
+      "Lignin_feed_wt_pct",
+      "Cellulose_feed_wt_pct",
+      "Hemicellulose_feed_wt_pct",
+      "Extractives_feed_wt_pct",
+      "Moisture_min_wt_pct_ar",
+      "Moisture_max_wt_pct_ar",
+      "O_C_feed_molar",
+      "H_C_feed_molar",
+      "HHV_feed_MJ_per_kg",
+      "LRI"
+    ],
+    "yields": [
+      "Yield_biooil_wt_pct",
+      "Yield_char_wt_pct",
+      "Yield_aqueous_wt_pct",
+      "Yield_gas_wt_pct",
+      "Yield_gas_water_wt_pct",
+      "Energy_yield_biooil_pct",
+      "Energy_yield_char_pct"
+    ],
+    "other": [
+      "LCH_total_wt_pct",
+      "Lignin_share_pct",
+      "Holo_share_pct",
+      "Lignin_from_LCH_wt_pct",
+      "Cellulose_from_LCH_wt_pct",
+      "Hemicellulose_from_LCH_wt_pct",
+      "sum_LCH_wt_pct",
+      "sum_CHONSAsh_wt_pct",
+      "sum_CHONS_wt_pct",
+      "LCH_closure_flag",
+      "Ash_adjusted",
+      "Ash_adjustment",
+      "LRI_dd",
+      "CeRI_dd",
+      "HeRI_dd",
+      "LCH_total_imputed_wt_pct",
+      "Lignin_imputed_from_LCH",
+      "cellulose_imputed_from_LCH",
+      "hemicellulose_imputed_from_LCH",
+      "CeFrac_dd",
+      "HRI_dd",
+      "CRI_dd",
+      "HeRI_comp_dd",
+      "L_share_idx",
+      "CeFrac_idx",
+      "Lignin_HHV_est",
+      "Lignin_C_est",
+      "Lignin_est",
+      "Holocellulose",
+      "CeFrac_mb",
+      "inv_OC",
+      "inv_HC",
+      "ash_inv",
+      "C_norm",
+      "HHV_norm",
+      "LPI",
+      "HoPI",
+      "O_Note",
+      "O_method",
+      "N_imputed",
+      "N_method",
+      "LRI_dd_source",
+      "CeRI_dd_source",
+      "HeRI_dd_source",
+      "LCH_total_imputed_source",
+      "Lignin_imputed_from_LCH_source",
+      "cellulose_imputed_from_LCH_source",
+      "hemicellulose_imputed_from_LCH_source",
+      "CeFrac_dd_source",
+      "HRI_dd_source",
+      "CRI_dd_source",
+      "HeRI_comp_dd_source",
+      "L_share_idx_source",
+      "CeFrac_idx_source",
+      "Holocellulose_source",
+      "CeFrac_mb_source"
+    ],
+    "provenance": [
+      "paper_title",
+      "DOI",
+      "year",
+      "Provenance",
+      "Ref",
+      "process_type"
+    ],
+    "biooil_properties": [
+      "Carbon_yield_biooil_pct",
+      "HHV_biooil_MJ_per_kg",
+      "C_biooil_wt_pct",
+      "H_biooil_wt_pct",
+      "O_biooil_wt_pct",
+      "N_biooil_wt_pct",
+      "S_biooil_wt_pct",
+      "O_C_biooil_molar",
+      "H_C_biooil_molar"
+    ],
+    "tracking": [
+      "LRI_imputed",
+      "C_Note",
+      "C_method",
+      "O/C_Note",
+      "OC_method",
+      "H/C_Note",
+      "HC_method",
+      "t_note",
+      "HHV_feedstock_method",
+      "HHV_feedstock_imputed",
+      "HHV_biooil_method",
+      "HHV_biochar_method",
+      "S_method",
+      "S_biooil_method",
+      "S_biochar_method",
+      "Lignin_method",
+      "Lignin_imputed",
+      "cellulose_method",
+      "cellulose_imputed",
+      "hemicellulose_method",
+      "hemicellulose_imputed",
+      "Ash_method",
+      "Ash_imputed",
+      "LRI_imputed_source"
+    ],
+    "process_conditions": [
+      "process_subtype",
+      "reactor",
+      "atmosphere",
+      "solvent_or_medium",
+      "T_reaction_C",
+      "t_residence_min",
+      "t_ramp_min",
+      "IC_feed_wt_pct_slurry",
+      "pressure_reaction_MPa",
+      "heating_rate_C_per_min",
+      "stirring_rpm",
+      "water_biomass_ratio_kg_kg",
+      "catalyst",
+      "cat_biomass_ratio_kg_kg",
+      "yield_basis",
+      "separation_method"
+    ]
+  },
+  "columns": [
+    {
+      "name": "paper_title",
+      "description": "Title of the source publication",
+      "unit": null,
+      "dtype": "string",
+      "group": "provenance",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "DOI",
+      "description": "Digital Object Identifier of the source publication",
+      "unit": null,
+      "dtype": "string",
+      "group": "provenance",
+      "completeness_pct": 99.13
+    },
+    {
+      "name": "year",
+      "description": "Publication year",
+      "unit": null,
+      "dtype": "integer",
+      "group": "provenance",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Provenance",
+      "description": "Origin of the data row (table, figure, manual digitization, etc.)",
+      "unit": null,
+      "dtype": "string",
+      "group": "provenance",
+      "completeness_pct": 99.19
+    },
+    {
+      "name": "Ref",
+      "description": "Internal reference identifier",
+      "unit": null,
+      "dtype": "string",
+      "group": "provenance",
+      "completeness_pct": 96.75
+    },
+    {
+      "name": "Feedstock",
+      "description": "Feedstock name as reported",
+      "unit": null,
+      "dtype": "string",
+      "group": "feedstock_identity",
+      "completeness_pct": 99.86
+    },
+    {
+      "name": "Family_std",
+      "description": "Standardized feedstock family label",
+      "unit": null,
+      "dtype": "string",
+      "group": "feedstock_identity",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "C_feed_wt_pct",
+      "description": "Carbon content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "H_feed_wt_pct",
+      "description": "Hydrogen content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 98.7
+    },
+    {
+      "name": "O_feed_wt_pct",
+      "description": "Oxygen content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "N_feed_wt_pct",
+      "description": "Nitrogen content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 78.53
+    },
+    {
+      "name": "S_feed_wt_pct",
+      "description": "Sulfur content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 54.78
+    },
+    {
+      "name": "Ash_feed_wt_pct",
+      "description": "Ash content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 99.68
+    },
+    {
+      "name": "Lignin_feed_wt_pct",
+      "description": "Lignin content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 96.18
+    },
+    {
+      "name": "Cellulose_feed_wt_pct",
+      "description": "Cellulose content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 95.61
+    },
+    {
+      "name": "Hemicellulose_feed_wt_pct",
+      "description": "Hemicellulose content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 95.61
+    },
+    {
+      "name": "Extractives_feed_wt_pct",
+      "description": "Extractives content of feedstock (dry basis)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 42.43
+    },
+    {
+      "name": "LCH_total_wt_pct",
+      "description": "Sum of Lignin + Cellulose + Hemicellulose",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 95.04
+    },
+    {
+      "name": "Lignin_share_pct",
+      "description": "Lignin as percentage of total structural polysaccharides (Lignin/LCH_total * 100)",
+      "unit": "% of LCH",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 94.88
+    },
+    {
+      "name": "Holo_share_pct",
+      "description": "Holocellulose as percentage of LCH ((Cellulose+Hemicellulose)/LCH_total * 100)",
+      "unit": "% of LCH",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 94.88
+    },
+    {
+      "name": "Lignin_from_LCH_wt_pct",
+      "description": "Lignin reconstructed from LCH_total * Lignin_share",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 7.66
+    },
+    {
+      "name": "Cellulose_from_LCH_wt_pct",
+      "description": "Cellulose reconstructed from LCH features and family median ratio",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 7.66
+    },
+    {
+      "name": "Hemicellulose_from_LCH_wt_pct",
+      "description": "Hemicellulose reconstructed from LCH features and family median ratio",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 7.66
+    },
+    {
+      "name": "Moisture_min_wt_pct_ar",
+      "description": "Minimum reported moisture content (as received)",
+      "unit": "wt% as received",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 2.0
+    },
+    {
+      "name": "Moisture_max_wt_pct_ar",
+      "description": "Maximum reported moisture content (as received)",
+      "unit": "wt% as received",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 2.0
+    },
+    {
+      "name": "O_C_feed_molar",
+      "description": "O/C molar ratio of feedstock",
+      "unit": "molar ratio",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "H_C_feed_molar",
+      "description": "H/C molar ratio of feedstock",
+      "unit": "molar ratio",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HHV_feed_MJ_per_kg",
+      "description": "Higher heating value of feedstock (dry basis)",
+      "unit": "MJ/kg",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "LRI",
+      "description": "Lignin Readiness Index: Formula = (Lignin/100 + C/60 + HHV/22 + (1/(O/C))/2 + (1/(H/C))/2) / 6",
+      "unit": "dimensionless",
+      "dtype": "float",
+      "group": "feedstock_composition",
+      "completeness_pct": 95.04
+    },
+    {
+      "name": "LRI_imputed",
+      "description": "Imputed LRI using ML model or formula-based calculation",
+      "unit": "dimensionless",
+      "dtype": "float",
+      "group": "tracking",
+      "completeness_pct": 98.7
+    },
+    {
+      "name": "sum_LCH_wt_pct",
+      "description": "Sum of Lignin + Cellulose + Hemicellulose for closure check",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 96.18
+    },
+    {
+      "name": "sum_CHONSAsh_wt_pct",
+      "description": "Sum of C+H+O+N+S+Ash for elemental closure check",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "sum_CHONS_wt_pct",
+      "description": "Sum of C+H+O+N+S (excluding Ash) for elemental closure check",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "LCH_closure_flag",
+      "description": "Quality flag for polymer closure (OK, LCH>105, LCH>110, LCH<0)",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "process_type",
+      "description": "High-level process type (HTL, HTC, pyrolysis, etc.)",
+      "unit": null,
+      "dtype": "string",
+      "group": "provenance",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "process_subtype",
+      "description": "More specific process subtype",
+      "unit": null,
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "reactor",
+      "description": "Reactor type/configuration",
+      "unit": null,
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 92.5
+    },
+    {
+      "name": "atmosphere",
+      "description": "Gas atmosphere (N2, CO2, etc.)",
+      "unit": null,
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 65.88
+    },
+    {
+      "name": "solvent_or_medium",
+      "description": "Primary solvent or reaction medium",
+      "unit": null,
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 99.86
+    },
+    {
+      "name": "T_reaction_C",
+      "description": "Reaction temperature",
+      "unit": "°C",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 99.97
+    },
+    {
+      "name": "t_residence_min",
+      "description": "Isothermal residence/holding time at T",
+      "unit": "min",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 99.65
+    },
+    {
+      "name": "t_ramp_min",
+      "description": "Heating/ramp time from ambient to T",
+      "unit": "min",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 0.19
+    },
+    {
+      "name": "IC_feed_wt_pct_slurry",
+      "description": "Initial solids concentration of feed in slurry",
+      "unit": "wt% of slurry",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 98.08
+    },
+    {
+      "name": "pressure_reaction_MPa",
+      "description": "Reaction pressure (autogenous or specified)",
+      "unit": "MPa",
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "heating_rate_C_per_min",
+      "description": "Average heating rate to T",
+      "unit": "°C/min",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 24.51
+    },
+    {
+      "name": "stirring_rpm",
+      "description": "Stirring / agitation speed",
+      "unit": "rpm",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 21.18
+    },
+    {
+      "name": "water_biomass_ratio_kg_kg",
+      "description": "Water-to-biomass ratio",
+      "unit": "kg water / kg biomass",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 90.74
+    },
+    {
+      "name": "catalyst",
+      "description": "Catalyst name or system; explicitly 'none' when no catalyst used",
+      "unit": null,
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "cat_biomass_ratio_kg_kg",
+      "description": "Catalyst-to-biomass ratio",
+      "unit": "kg catalyst / kg biomass",
+      "dtype": "float",
+      "group": "process_conditions",
+      "completeness_pct": 98.62
+    },
+    {
+      "name": "yield_basis",
+      "description": "Normalized yield basis (dry, daf, as-received, etc.)",
+      "unit": null,
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 99.86
+    },
+    {
+      "name": "separation_method",
+      "description": "Post-reaction separation / workup method",
+      "unit": null,
+      "dtype": "string",
+      "group": "process_conditions",
+      "completeness_pct": 90.69
+    },
+    {
+      "name": "Yield_biooil_wt_pct",
+      "description": "Bio-oil / biocrude yield",
+      "unit": "wt% of initial dry feedstock",
+      "dtype": "float",
+      "group": "yields",
+      "completeness_pct": 80.67
+    },
+    {
+      "name": "Yield_char_wt_pct",
+      "description": "Char / solid residue yield",
+      "unit": "wt% of initial dry feedstock",
+      "dtype": "float",
+      "group": "yields",
+      "completeness_pct": 71.41
+    },
+    {
+      "name": "Yield_aqueous_wt_pct",
+      "description": "Aqueous phase yield",
+      "unit": "wt% of initial dry feedstock",
+      "dtype": "float",
+      "group": "yields",
+      "completeness_pct": 26.1
+    },
+    {
+      "name": "Yield_gas_wt_pct",
+      "description": "Gas yield",
+      "unit": "wt% of initial dry feedstock",
+      "dtype": "float",
+      "group": "yields",
+      "completeness_pct": 30.73
+    },
+    {
+      "name": "Yield_gas_water_wt_pct",
+      "description": "Gas + water / closure yield term",
+      "unit": "wt% of initial dry feedstock",
+      "dtype": "float",
+      "group": "yields",
+      "completeness_pct": 14.46
+    },
+    {
+      "name": "Energy_yield_biooil_pct",
+      "description": "Energy recovery in bio-oil",
+      "unit": "% of initial feedstock energy",
+      "dtype": "float",
+      "group": "yields",
+      "completeness_pct": 31.76
+    },
+    {
+      "name": "Energy_yield_char_pct",
+      "description": "Energy recovery in char / solid",
+      "unit": "% of initial feedstock energy",
+      "dtype": "float",
+      "group": "yields",
+      "completeness_pct": 22.2
+    },
+    {
+      "name": "Carbon_yield_biooil_pct",
+      "description": "Carbon recovery in bio-oil",
+      "unit": "% of initial feedstock carbon",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 32.39
+    },
+    {
+      "name": "Carbon_yield_char_pct",
+      "description": "Carbon recovery in char / solid",
+      "unit": "% of initial feedstock carbon",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 19.04
+    },
+    {
+      "name": "HHV_biooil_MJ_per_kg",
+      "description": "Higher heating value of bio-oil",
+      "unit": "MJ/kg",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 36.61
+    },
+    {
+      "name": "C_biooil_wt_pct",
+      "description": "Carbon content of bio-oil",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 36.15
+    },
+    {
+      "name": "H_biooil_wt_pct",
+      "description": "Hydrogen content of bio-oil",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 35.07
+    },
+    {
+      "name": "O_biooil_wt_pct",
+      "description": "Oxygen content of bio-oil",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 34.09
+    },
+    {
+      "name": "N_biooil_wt_pct",
+      "description": "Nitrogen content of bio-oil",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 25.83
+    },
+    {
+      "name": "S_biooil_wt_pct",
+      "description": "Sulfur content of bio-oil",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 25.02
+    },
+    {
+      "name": "O_C_biooil_molar",
+      "description": "O/C molar ratio of bio-oil",
+      "unit": "molar ratio",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 34.09
+    },
+    {
+      "name": "H_C_biooil_molar",
+      "description": "H/C molar ratio of bio-oil",
+      "unit": "molar ratio",
+      "dtype": "float",
+      "group": "biooil_properties",
+      "completeness_pct": 35.07
+    },
+    {
+      "name": "HHV_char_MJ_per_kg",
+      "description": "Higher heating value of char / hydrochar",
+      "unit": "MJ/kg",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 25.24
+    },
+    {
+      "name": "C_char_wt_pct",
+      "description": "Carbon content of char",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 20.82
+    },
+    {
+      "name": "H_char_wt_pct",
+      "description": "Hydrogen content of char",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 21.31
+    },
+    {
+      "name": "O_char_wt_pct",
+      "description": "Oxygen content of char",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 20.8
+    },
+    {
+      "name": "N_char_wt_pct",
+      "description": "Nitrogen content of char",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 17.71
+    },
+    {
+      "name": "S_char_wt_pct",
+      "description": "Sulfur content of char",
+      "unit": "wt%",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 14.05
+    },
+    {
+      "name": "O_C_char_molar",
+      "description": "O/C molar ratio of char",
+      "unit": "molar ratio",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 19.82
+    },
+    {
+      "name": "H_C_char_molar",
+      "description": "H/C molar ratio of char",
+      "unit": "molar ratio",
+      "dtype": "float",
+      "group": "char_properties",
+      "completeness_pct": 20.34
+    },
+    {
+      "name": "Ash_adjusted",
+      "description": "Column: Ash_adjusted",
+      "unit": null,
+      "dtype": "boolean",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Ash_adjustment",
+      "description": "Column: Ash_adjustment",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "LRI_dd",
+      "description": "Column: LRI_dd",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CeRI_dd",
+      "description": "Column: CeRI_dd",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HeRI_dd",
+      "description": "Column: HeRI_dd",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "LCH_total_imputed_wt_pct",
+      "description": "Imputed LCH_total (ML model or median fallback)",
+      "unit": "wt% of dry feedstock",
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Lignin_imputed_from_LCH",
+      "description": "Column: Lignin_imputed_from_LCH",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "cellulose_imputed_from_LCH",
+      "description": "Column: cellulose_imputed_from_LCH",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "hemicellulose_imputed_from_LCH",
+      "description": "Column: hemicellulose_imputed_from_LCH",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CeFrac_dd",
+      "description": "Column: CeFrac_dd",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HRI_dd",
+      "description": "Column: HRI_dd",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CRI_dd",
+      "description": "Column: CRI_dd",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HeRI_comp_dd",
+      "description": "Column: HeRI_comp_dd",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "L_share_idx",
+      "description": "Column: L_share_idx",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CeFrac_idx",
+      "description": "Column: CeFrac_idx",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Lignin_HHV_est",
+      "description": "Column: Lignin_HHV_est",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Lignin_C_est",
+      "description": "Column: Lignin_C_est",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Lignin_est",
+      "description": "Column: Lignin_est",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Holocellulose",
+      "description": "Column: Holocellulose",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 96.18
+    },
+    {
+      "name": "CeFrac_mb",
+      "description": "Column: CeFrac_mb",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 87.71
+    },
+    {
+      "name": "inv_OC",
+      "description": "Column: inv_OC",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "inv_HC",
+      "description": "Column: inv_HC",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "ash_inv",
+      "description": "Column: ash_inv",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 99.68
+    },
+    {
+      "name": "C_norm",
+      "description": "Column: C_norm",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HHV_norm",
+      "description": "Column: HHV_norm",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "LPI",
+      "description": "Column: LPI",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HoPI",
+      "description": "Column: HoPI",
+      "unit": null,
+      "dtype": "float",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "C_Note",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 1.3
+    },
+    {
+      "name": "C_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "O_Note",
+      "description": "Column: O_Note",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 1.35
+    },
+    {
+      "name": "O_method",
+      "description": "Column: O_method",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "O/C_Note",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 1.35
+    },
+    {
+      "name": "OC_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "H/C_Note",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 1.3
+    },
+    {
+      "name": "HC_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "t_note",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HHV_feedstock_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 99.21
+    },
+    {
+      "name": "HHV_feedstock_imputed",
+      "description": null,
+      "unit": null,
+      "dtype": "boolean",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HHV_biooil_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 0.89
+    },
+    {
+      "name": "HHV_biochar_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 0.27
+    },
+    {
+      "name": "S_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 54.78
+    },
+    {
+      "name": "S_biooil_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 25.02
+    },
+    {
+      "name": "S_biochar_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 14.05
+    },
+    {
+      "name": "Lignin_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 8.77
+    },
+    {
+      "name": "Lignin_imputed",
+      "description": null,
+      "unit": null,
+      "dtype": "boolean",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "cellulose_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 36.23
+    },
+    {
+      "name": "cellulose_imputed",
+      "description": null,
+      "unit": null,
+      "dtype": "boolean",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "hemicellulose_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 37.29
+    },
+    {
+      "name": "hemicellulose_imputed",
+      "description": null,
+      "unit": null,
+      "dtype": "boolean",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "N_imputed",
+      "description": "Column: N_imputed",
+      "unit": null,
+      "dtype": "boolean",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "N_method",
+      "description": "Column: N_method",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 3.85
+    },
+    {
+      "name": "Ash_method",
+      "description": null,
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 0.3
+    },
+    {
+      "name": "Ash_imputed",
+      "description": null,
+      "unit": null,
+      "dtype": "boolean",
+      "group": "tracking",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "LRI_imputed_source",
+      "description": "Source/method of LRI imputation (formula, ML_RF, etc.)",
+      "unit": null,
+      "dtype": "string",
+      "group": "tracking",
+      "completeness_pct": 98.7
+    },
+    {
+      "name": "LRI_dd_source",
+      "description": "Column: LRI_dd_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CeRI_dd_source",
+      "description": "Column: CeRI_dd_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HeRI_dd_source",
+      "description": "Column: HeRI_dd_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "LCH_total_imputed_source",
+      "description": "Source/method of LCH_total imputation (ML_RF, median_family, etc.)",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Lignin_imputed_from_LCH_source",
+      "description": "Column: Lignin_imputed_from_LCH_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "cellulose_imputed_from_LCH_source",
+      "description": "Column: cellulose_imputed_from_LCH_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "hemicellulose_imputed_from_LCH_source",
+      "description": "Column: hemicellulose_imputed_from_LCH_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CeFrac_dd_source",
+      "description": "Column: CeFrac_dd_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HRI_dd_source",
+      "description": "Column: HRI_dd_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CRI_dd_source",
+      "description": "Column: CRI_dd_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "HeRI_comp_dd_source",
+      "description": "Column: HeRI_comp_dd_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "L_share_idx_source",
+      "description": "Column: L_share_idx_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "CeFrac_idx_source",
+      "description": "Column: CeFrac_idx_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 100.0
+    },
+    {
+      "name": "Holocellulose_source",
+      "description": "Column: Holocellulose_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 96.18
+    },
+    {
+      "name": "CeFrac_mb_source",
+      "description": "Column: CeFrac_mb_source",
+      "unit": null,
+      "dtype": "string",
+      "group": "other",
+      "completeness_pct": 87.71
+    }
+  ]
+}
