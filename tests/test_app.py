@@ -25,45 +25,73 @@ def _load_app_module():
     return app
 
 
-def test_all_nine_pages_load_without_exceptions() -> None:
+def test_all_pages_load_without_exceptions_and_catalogue_removed() -> None:
     at = AppTest.from_file(str(APP_PATH), default_timeout=60)
     at.run()
     assert len(at.exception) == 0
+
     pages = list(at.sidebar.radio[0].options)
-    assert len(pages) == 9
+    assert pages == [
+        "Waste Input & Valorisation Pathways",
+        "AI Research Discovery and Evidence",
+        "ML Prediction",
+        "Nanotechnology Assessment",
+        "Experimental Analysis",
+        "Dataset Validation",
+    ]
+    assert "Waste Material Catalogue" not in pages
+    assert "Overview Dashboard" not in pages
 
     for page in pages:
         at.sidebar.radio[0].set_value(page).run()
         assert len(at.exception) == 0, f"Page '{page}' raised exceptions: {at.exception}"
 
-        if page == "Waste Input and Validation":
-            # Verify Available Properties dataframe separates Value & Unit cleanly (no mixed float/str Arrow errors)
+        if page == "Waste Input & Valorisation Pathways":
+            # Verify Available Properties dataframe separates Value & Unit cleanly
             avail_df = at.dataframe[0].value
             assert list(avail_df.columns) == ["Property", "Value", "Unit"]
             assert all(avail_df["Value"].map(lambda x: isinstance(x, str)))
+            # Ranked pathways also appear directly on the homepage after validation
+            assert at.session_state["decision_report"] is not None
+            assert len(at.session_state["decision_report"]["ranked_comparison"]["comparison_table"]) == 10
 
 
-def test_catalogue_material_change_invalidates_stale_decision_report() -> None:
+def test_homepage_free_text_validation_ranked_pathways_and_research_navigation() -> None:
     at = AppTest.from_file(str(APP_PATH), default_timeout=60)
     at.run()
 
-    # Populate decision_report for initial material (Rice husk)
-    at.sidebar.radio[0].set_value("Multi-Pathway Decision Support").run()
-    assert at.session_state["decision_report"] is not None
-    assert at.session_state["waste_input"].material_name == "Rice husk"
-
-    # Switch to Catalogue, pick a different material, and load it
-    at.sidebar.radio[0].set_value("Waste Material Catalogue").run()
-    cat_select = [sb for sb in at.selectbox if sb.label == "Inspect material profile"][0]
-    target_mat = "Apple waste" if "Apple waste" in cat_select.options else cat_select.options[0]
-    cat_select.set_value(target_mat).run()
-
-    load_btn = [b for b in at.button if b.label == "Load Material into Waste Input & Validation"][0]
-    load_btn.click().run()
+    # 1. Invalid free-text material (blank) blocks ranked pathways
+    name_input = [ti for ti in at.text_input if ti.label == "Waste / Material Name *"][0]
+    name_input.set_value("   ")
+    submit_btn = [b for b in at.button if b.label == "Validate & Rank Valorisation Pathways"][0]
+    submit_btn.click().run()
 
     assert len(at.exception) == 0
-    assert at.session_state["waste_input"].material_name == target_mat
     assert at.session_state["decision_report"] is None
+    assert any("Validation failed" in e.value for e in at.error)
+
+    # 2. Valid unfamiliar material outside the 27-material catalogue produces ranked pathways
+    name_input = [ti for ti in at.text_input if ti.label == "Waste / Material Name *"][0]
+    name_input.set_value("Jackfruit rind")
+    moisture_input = [n for n in at.number_input if n.label == "Moisture (wt%)"][0]
+    moisture_input.set_value(72.0)
+    submit_btn = [b for b in at.button if b.label == "Validate & Rank Valorisation Pathways"][0]
+    submit_btn.click().run()
+
+    assert len(at.exception) == 0
+    rep = at.session_state["decision_report"]
+    assert rep is not None
+    assert rep["waste_characterisation"]["material_name"] == "Jackfruit rind"
+    assert len(rep["ranked_comparison"]["comparison_table"]) == 10
+
+    # 3. Navigate from pathway results directly to AI Research Discovery and Evidence
+    nav_btn = [b for b in at.button if "Explore Research Evidence" in b.label][0]
+    nav_btn.click().run()
+
+    assert len(at.exception) == 0
+    assert at.session_state["active_page"] == "AI Research Discovery and Evidence"
+    search_ti = [ti for ti in at.text_input if ti.label == "Waste material to search"][0]
+    assert search_ti.value == "Jackfruit rind"
 
 
 def test_invalid_ml_input_blocks_prediction_and_valid_predicts() -> None:
@@ -71,7 +99,6 @@ def test_invalid_ml_input_blocks_prediction_and_valid_predicts() -> None:
     at.run()
     at.sidebar.radio[0].set_value("ML Prediction").run()
 
-    # Set an invalid negative C_B value
     c_input = [n for n in at.number_input if n.label == "C_B (wt%)"][0]
     c_input.set_value(-10.0)
     submit_btn = [b for b in at.button if b.label == "Run Gated HTC Prediction"][0]
@@ -82,7 +109,6 @@ def test_invalid_ml_input_blocks_prediction_and_valid_predicts() -> None:
     assert any("Prediction blocked" in msg for msg in err_msgs)
     assert not any("Predicted Hydrochar Yield" in m.label for m in at.metric)
 
-    # Restore valid C_B and verify preliminary prediction runs with non-experimental disclaimer
     c_input = [n for n in at.number_input if n.label == "C_B (wt%)"][0]
     c_input.set_value(39.8)
     submit_btn = [b for b in at.button if b.label == "Run Gated HTC Prediction"][0]
@@ -92,14 +118,13 @@ def test_invalid_ml_input_blocks_prediction_and_valid_predicts() -> None:
     assert any("ML Estimate — Not Experimental" in m.label for m in at.metric)
 
 
-def test_decision_support_evaluation_and_zero_weight_fallback() -> None:
+def test_homepage_decision_support_zero_weight_fallback() -> None:
     at = AppTest.from_file(str(APP_PATH), default_timeout=60)
     at.run()
-    at.sidebar.radio[0].set_value("Multi-Pathway Decision Support").run()
 
     for sl in at.slider:
         sl.set_value(0.0)
-    run_btn = [b for b in at.button if b.label == "Run Multi-Pathway Decision-Support Evaluation"][0]
+    run_btn = [b for b in at.button if b.label == "Re-Evaluate Pathways with Updated Weights"][0]
     run_btn.click().run()
 
     assert len(at.exception) == 0
@@ -174,10 +199,16 @@ def test_export_helpers_and_session_rag_index() -> None:
     assert combined.documents[0].evidence_level == "Abstract-only; full text not established"
 
 
-def test_discovery_page_rejects_abc_and_empty_queries() -> None:
+def test_discovery_page_rejects_abc_and_empty_queries_and_keeps_essential_fields() -> None:
     at = AppTest.from_file(str(APP_PATH), default_timeout=60)
     at.run()
     at.sidebar.radio[0].set_value("AI Research Discovery and Evidence").run()
+
+    # Check previously saved discovery table only exposes essential columns
+    if len(at.dataframe) > 0:
+        saved_cols = list(at.dataframe[0].value.columns)
+        assert "relevance_score" not in saved_cols
+        assert "doi_status" not in saved_cols
 
     mat_input = [ti for ti in at.text_input if ti.label == "Waste material to search"][0]
     mat_input.set_value("ABC")

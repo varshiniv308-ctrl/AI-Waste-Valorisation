@@ -76,14 +76,11 @@ PLOTS_MANIFEST_FILE = ANALYSIS_DIR / "generated_plots_manifest.json"
 ML_MODEL_FILE = ROOT / "models" / "hydrochar_yield_model.joblib"
 
 PAGES = [
-    "Overview Dashboard",
-    "Waste Material Catalogue",
-    "Waste Input and Validation",
-    "Experimental Analysis",
+    "Waste Input & Valorisation Pathways",
     "AI Research Discovery and Evidence",
-    "Multi-Pathway Decision Support",
     "ML Prediction",
     "Nanotechnology Assessment",
+    "Experimental Analysis",
     "Dataset Validation",
 ]
 
@@ -356,8 +353,8 @@ def _format_property_unit(field_name: str) -> str:
 
 
 def _init_session_state() -> None:
-    if "active_page" not in st.session_state:
-        st.session_state["active_page"] = "Overview Dashboard"
+    if "active_page" not in st.session_state or st.session_state["active_page"] not in PAGES:
+        st.session_state["active_page"] = PAGES[0]
     if "waste_input" not in st.session_state:
         st.session_state["waste_input"] = WasteInput(
             material_name="Rice husk",
@@ -557,13 +554,27 @@ def _build_session_rag_index(base_index: ResearchEvidenceIndex, live_records: li
     )
 
 
+def _go_to_research_discovery() -> None:
+    """Callback to navigate cleanly from pathway results to AI Research Discovery."""
+    st.session_state["active_page"] = "AI Research Discovery and Evidence"
+
+
+def _format_doi_url(doi_or_url: Any) -> str:
+    """Return a clickable URL when a DOI or URL is present, else empty string."""
+    val = str(doi_or_url or "").strip()
+    if not val or val.lower() in {"unavailable", "doi unavailable", "not specified", "nan", "none"}:
+        return ""
+    if val.startswith(("http://", "https://")):
+        return val
+    return f"https://doi.org/{val}"
+
+
 # ==========================================================
 # 5. INITIALISE STATE & SIDEBAR NAVIGATION
 # ==========================================================
 
 _init_session_state()
 
-catalogue = load_csv(str(CATALOGUE_FILE))
 evidence_report = load_json(str(EVIDENCE_FILE))
 ml_report = load_json(str(ML_REPORT_FILE))
 ml_comparison = load_csv(str(ML_COMPARISON_FILE))
@@ -614,211 +625,27 @@ if st.session_state.get("status_banner"):
 
 
 # ==========================================================
-# 6. PAGE 1 — OVERVIEW DASHBOARD
+# 6. PAGE 1 — MAIN WORKFLOW HOMEPAGE (INPUT -> VALIDATE -> RANKED PATHWAYS)
 # ==========================================================
 
-if selected_page == "Overview Dashboard":
+if selected_page == "Waste Input & Valorisation Pathways":
     st.markdown(
         """
         <div class="hero-banner">
-            <span class="badge-green">SCIENTIFIC WORKBENCH</span>
+            <span class="badge-green">EVIDENCE-FIRST WORKBENCH</span>
             <span class="badge-purple">10 VALORIZATION PATHWAYS</span>
             <h1 style="margin-top:10px;">🌱 AI-Assisted Decision Support for Multi-Pathway Valorization of Food and Agricultural Waste</h1>
             <p>
-            Evidence-first analytical workbench integrating validated experimental datasets (Datasets 1–5),
-            traceable scholarly retrieval, gated BIO4AFRICA HTC machine learning, and four-tier nanotechnology assessment.
+            Workflow: <strong>Enter Waste</strong> → <strong>Validate</strong> → <strong>Analyse</strong> → <strong>Ranked Pathways</strong> → <strong>Explore Research Evidence</strong>.
+            Enter any food or agricultural waste material (free text, not restricted to any predefined catalogue).
             </p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    dataset_count = (
-        validation_report.get("dataset_count")
-        if isinstance(validation_report, dict)
-        else len([d for d in DATASET_DIR.iterdir() if d.is_dir()]) if DATASET_DIR.exists() else 0
-    )
-    evidence_materials = evidence_report.get("materials_with_evidence", 0) if isinstance(evidence_report, dict) else 0
-    indexed_docs = len(base_rag_index.documents)
-
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Catalogue Materials", metric_number(len(catalogue)))
-    c2.metric("Validated Datasets", metric_number(dataset_count))
-    c3.metric("Indexed Literature Docs", metric_number(indexed_docs))
-    c4.metric("Materials w/ Evidence", metric_number(evidence_materials))
-
-    st.divider()
-    st.subheader("End-to-End Analytical Workflow")
-
-    workflow_steps = [
-        ("01", "Waste Input", "Structured form or CSV upload allowing partial compositions without zero-filling", "Waste Input and Validation"),
-        ("02", "Validation & Characterisation", "Block 2 range/closure validation and property-based classification", "Waste Input and Validation"),
-        ("03", "Research Discovery & RAG", "OpenAlex/Crossref discovery and local TF-IDF retrieval with abstract-level tagging", "AI Research Discovery and Evidence"),
-        ("04", "Evidence & ML Integration", "Stratified Datasets 1–5, gated BIO4AFRICA HTC ML model, and Block 6 nanotechnology", "ML Prediction"),
-        ("05", "Eligibility, Ranking & Export", "10-pathway comparison, sensitivity check, and traceable downloadable reports", "Multi-Pathway Decision Support"),
-    ]
-    cols = st.columns(len(workflow_steps))
-    for col, (num, title, desc, target_page) in zip(cols, workflow_steps):
-        with col:
-            st.markdown(
-                f"""
-                <div class="card-panel">
-                    <span class="badge-purple">STEP {num}</span>
-                    <h4 style="margin:8px 0 4px 0;color:#FFFFFF;">{title}</h4>
-                    <p class="muted-caption">{desc}</p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-    st.divider()
-    left, right = st.columns(2)
-    with left:
-        st.subheader("Dataset & Research Coverage")
-        if isinstance(evidence_report, dict):
-            analysed = int(evidence_report.get("materials_analysed", 0) or 0)
-            with_ev = int(evidence_report.get("materials_with_evidence", 0) or 0)
-            without_ev = int(evidence_report.get("materials_without_matching_evidence", 0) or 0)
-            a, b, c = st.columns(3)
-            a.metric("Analysed", analysed)
-            b.metric("With Evidence", with_ev)
-            c.metric("No Match Yet", without_ev)
-            if analysed > 0:
-                st.progress(with_ev / analysed, text=f"Local corpus match coverage: {with_ev}/{analysed} catalogue materials")
-            st.info("No matching evidence in the current corpus does not prove absence of scientific research.")
-        else:
-            st.warning("Material evidence report not found.")
-
-    with right:
-        st.subheader("System Module Availability")
-        components = [
-            ("Waste Material Catalogue", CATALOGUE_FILE),
-            ("Dataset Validation Report", VALIDATION_FILE),
-            ("Experimental Analysis Summary", EXP_SUMMARY_FILE),
-            ("Material Evidence Extraction", EVIDENCE_FILE),
-            ("Trained HTC ML Model", ML_MODEL_FILE),
-            ("Nanotechnology Assessment", NANO_FILE),
-        ]
-        for label, path in components:
-            badge = '<span class="badge-green">Ready</span>' if path.exists() else '<span class="badge-amber">Missing</span>'
-            st.markdown(
-                f"""
-                <div class="card-panel" style="padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-                    <span style="color:#F3F4FA;font-weight:500;">{label}</span>
-                    {badge}
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-
-# ==========================================================
-# 7. PAGE 2 — WASTE MATERIAL CATALOGUE
-# ==========================================================
-
-elif selected_page == "Waste Material Catalogue":
-    render_page_header(
-        "🌿 Waste Material Catalogue",
-        "Explore 27 dataset-derived feedstocks linked with Block 4 literature evidence and Block 6 nanotechnology coverage.",
-    )
-
-    if catalogue.empty:
-        st.warning("Material catalogue is unavailable.")
-    else:
-        nano_data = load_cached_nano_assessment()
-        nano_by_mat = {
-            item["material"]: item
-            for item in nano_data.get("catalogue_material_assessment", {}).get("material_assessments", [])
-        }
-        ev_by_mat = {
-            item["material"]: item
-            for item in (evidence_report.get("results", []) if isinstance(evidence_report, dict) else [])
-        }
-
-        enriched = catalogue.copy()
-        enriched["literature_evidence_items"] = enriched["material"].map(
-            lambda m: ev_by_mat.get(m, {}).get("total_evidence_items", 0)
-        )
-        enriched["nano_dataset_records"] = enriched["material"].map(
-            lambda m: nano_by_mat.get(m, {}).get("dataset_record_count", 0)
-        )
-        enriched["nano_status"] = enriched["material"].map(
-            lambda m: nano_by_mat.get(m, {}).get("evidence_status", "Not assessed")
-        )
-
-        f1, f2 = st.columns([1, 2])
-        categories = ["All"] + sorted(enriched["category"].dropna().unique().tolist()) if "category" in enriched.columns else ["All"]
-        selected_cat = f1.selectbox("Filter by category", categories)
-        search_q = f2.text_input("Search material name", placeholder="e.g. Rice husk, Apple, Corn...")
-
-        filtered = enriched.copy()
-        if selected_cat != "All":
-            filtered = filtered[filtered["category"] == selected_cat]
-        if search_q:
-            filtered = filtered[filtered["material"].astype(str).str.contains(search_q, case=False, na=False)]
-
-        k1, k2, k3 = st.columns(3)
-        k1.metric("Materials Displayed", len(filtered))
-        k2.metric("With Literature Evidence", int((filtered["literature_evidence_items"] > 0).sum()))
-        k3.metric("With Dataset Catalyst Records", int((filtered["nano_dataset_records"] > 0).sum()))
-
-        st.dataframe(filtered, width="stretch", hide_index=True)
-
-        if not filtered.empty:
-            chosen = st.selectbox("Inspect material profile", filtered["material"].dropna().tolist())
-            row_data = filtered[filtered["material"] == chosen].iloc[0]
-            cat_label = str(row_data.get("category") or "Unspecified")
-            cat_badge_cls = "badge-green" if "food" in cat_label.lower() else "badge-purple"
-            lit_count = int(row_data.get("literature_evidence_items", 0))
-            nano_count = int(row_data.get("nano_dataset_records", 0))
-
-            with st.container(border=True):
-                st.markdown(
-                    f"""
-                    <h3 style="margin-bottom:6px;color:#FFFFFF;">{chosen}</h3>
-                    <span class="{cat_badge_cls}">{cat_label}</span>
-                    <span class="badge-purple">Literature Items: {lit_count}</span>
-                    <span class="badge-green">Dataset Catalysts: {nano_count}</span>
-                    """,
-                    unsafe_allow_html=True,
-                )
-                st.markdown("")
-                m1, m2, m3 = st.columns(3)
-                m1.metric("Category", cat_label)
-                m2.metric("Literature Evidence Items", lit_count)
-                m3.metric("Dataset Catalyst Records", nano_count)
-                st.write(f"**Nanotechnology Evidence Status:** {row_data.get('nano_status')}")
-                st.write(f"**Source Dataset:** {row_data.get('source_dataset')} (`{row_data.get('source_sheet')}`)")
-
-                if st.button("Load Material into Waste Input & Validation", type="primary"):
-                    st.session_state["waste_input"] = WasteInput(
-                        material_name=str(chosen),
-                        category=_normalize_category(row_data.get("category")),
-                    )
-                    st.session_state["decision_report"] = None
-                    st.session_state.pop("characterisation", None)
-                    st.session_state["status_banner"] = (
-                        f"Loaded '{chosen}' as active material (compositional fields left blank until provided; stale decision report cleared)."
-                    )
-                    st.rerun()
-
-        st.download_button(
-            "Download Enriched Catalogue CSV",
-            data=filtered.to_csv(index=False).encode("utf-8"),
-            file_name="waste_material_catalogue_enriched.csv",
-            mime="text/csv",
-        )
-
-
-# ==========================================================
-# 8. PAGE 3 — WASTE INPUT AND VALIDATION
-# ==========================================================
-
-elif selected_page == "Waste Input and Validation":
-    render_page_header(
-        "🧪 Waste Input and Characterisation",
-        "Provide known feedstock properties or upload a CSV. Unknown fields remain missing and are never converted to zero.",
-    )
+    st.subheader("1. Enter Waste Material Details")
+    st.caption("Provide any waste material name and known properties, or upload a CSV. Unknown values remain missing and are never converted to zero.")
 
     tab_form, tab_csv = st.tabs(["Manual Property Input", "Optional CSV Upload"])
     current_wi: WasteInput = st.session_state["waste_input"]
@@ -826,7 +653,11 @@ elif selected_page == "Waste Input and Validation":
     with tab_form:
         with st.form("waste_input_form"):
             b1, b2, b3, b4 = st.columns([2, 1.5, 1, 1])
-            mat_name = b1.text_input("Waste / Material Name *", value=current_wi.material_name)
+            mat_name = b1.text_input(
+                "Waste / Material Name *",
+                value=current_wi.material_name,
+                placeholder="e.g. Banana stem, Orange peel, Jackfruit rind, MSW",
+            )
             cat_options = ["Food waste", "Agricultural residue", "Unspecified"]
             cat_idx = cat_options.index(current_wi.category) if current_wi.category in cat_options else 2
             mat_cat = b2.selectbox("Category", cat_options, index=cat_idx)
@@ -863,7 +694,7 @@ elif selected_page == "Waste Input and Validation":
                 rt_m = t2.number_input("Target Residence Time (min)", min_value=0.0, max_value=5000.0, value=current_wi.target_residence_min, placeholder="Optional")
                 bw_r = t3.number_input("Biomass-to-Water Ratio (0-1)", min_value=0.0, max_value=1.0, value=current_wi.target_biomass_to_water_ratio, placeholder="Optional")
 
-            submitted = st.form_submit_button("Validate & Save Waste Profile", type="primary")
+            submitted = st.form_submit_button("Validate & Rank Valorisation Pathways", type="primary")
             if submitted:
                 st.session_state["waste_input"] = WasteInput(
                     material_name=mat_name,
@@ -889,7 +720,7 @@ elif selected_page == "Waste Input and Validation":
                     target_biomass_to_water_ratio=bw_r,
                 )
                 st.session_state["decision_report"] = None
-                st.session_state["status_banner"] = "Waste input validated and stored in session."
+                st.session_state["status_banner"] = "Waste input validated and analysed."
                 st.rerun()
 
     with tab_csv:
@@ -926,8 +757,9 @@ elif selected_page == "Waste Input and Validation":
                 st.error(f"CSV validation error: {exc}")
 
     st.divider()
-    st.subheader("Validation & Characterisation Output")
-    char = validate_and_characterise_waste(st.session_state["waste_input"])
+    st.subheader("2. Validation & Characterisation")
+    wi_active: WasteInput = st.session_state["waste_input"]
+    char = validate_and_characterise_waste(wi_active)
     st.session_state["characterisation"] = char
 
     if char["is_valid"]:
@@ -939,7 +771,7 @@ elif selected_page == "Waste Input and Validation":
         st.warning(warn)
 
     m1, m2, m3 = st.columns(3)
-    m1.metric("Material", char["material_name"])
+    m1.metric("Material", char["material_name"] or "Unspecified")
     m2.metric("Data Completeness", f"{char['completeness_fraction'] * 100:.1f}%")
     m3.metric("Missing Fields", len(char["missing_fields"]))
 
@@ -970,6 +802,235 @@ elif selected_page == "Waste Input and Validation":
             st.dataframe(pd.DataFrame({"Missing Field": [str(f) for f in char["missing_fields"]]}), width="stretch", hide_index=True)
         else:
             st.success("All tracked fields provided.")
+
+    st.divider()
+    st.subheader("3. Ranked Valorisation Pathways & Research Evidence")
+
+    if not char["is_valid"]:
+        st.session_state["decision_report"] = None
+        st.error("Validation failed. Resolve the input errors above before generating ranked valorisation pathways.")
+    else:
+        with st.expander("Configure Scoring Weights (Normalized Automatically)"):
+            wc1, wc2, wc3 = st.columns(3)
+            w_fc = wc1.slider("Feedstock Compatibility", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["feedstock_compatibility"]), 0.05)
+            w_ev = wc2.slider("Experimental Evidence Strength", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["experimental_evidence_strength"]), 0.05)
+            w_pf = wc3.slider("Conversion Performance", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["reported_conversion_performance"]), 0.05)
+            wc4, wc5, wc6 = st.columns(3)
+            w_pc = wc4.slider("Process Compatibility", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["process_condition_compatibility"]), 0.05)
+            w_env = wc5.slider("Environmental Info Availability", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["environmental_info_availability"]), 0.025)
+            w_econ = wc6.slider("Economic Info Availability", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["economic_info_availability"]), 0.025)
+            custom_weights = {
+                "feedstock_compatibility": w_fc,
+                "experimental_evidence_strength": w_ev,
+                "reported_conversion_performance": w_pf,
+                "process_condition_compatibility": w_pc,
+                "environmental_info_availability": w_env,
+                "economic_info_availability": w_econ,
+            }
+            run_ds = st.button("Re-Evaluate Pathways with Updated Weights")
+
+        weights_zero_fallback = sum(custom_weights.values()) <= 0
+        if run_ds and weights_zero_fallback:
+            st.warning("All scoring weights were set to 0. Reverted safely to default scoring weights.")
+
+        if run_ds or st.session_state["decision_report"] is None:
+            session_idx = _build_session_rag_index(base_rag_index, st.session_state.get("live_discovery_records", []))
+            st.session_state["decision_report"] = evaluate_waste_valorisation(
+                waste_input=wi_active,
+                scoring_weights=DEFAULT_SCORING_WEIGHTS if weights_zero_fallback else custom_weights,
+                rag_index=session_idx,
+            )
+
+        rep = st.session_state["decision_report"]
+        if rep:
+            comp = rep["ranked_comparison"]
+            ml = rep["ml_assessment"]
+            nano_sum = rep["nanotechnology_summary"]
+
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Eligible / Conditional Pathways", len(rep["eligible_pathways"]))
+            k2.metric("Uncertain / Not Recommended", len(rep["excluded_or_uncertain_pathways"]))
+            k3.metric("Top Ranked (Current Weights)", comp["weight_sensitivity"]["top_ranked_primary"])
+            k4.metric("Input Completeness", f"{char['completeness_fraction'] * 100:.0f}%")
+
+            for w in rep["missing_data_warnings"]:
+                st.warning(w)
+
+            fam_cols = st.columns(3)
+            for col, fam_name in zip(fam_cols, ["Biological", "Thermochemical", "Nano-enabled"]):
+                fam_rows = [r for r in comp["comparison_table"] if r["Pathway family"] == fam_name]
+                elig_cnt = sum(1 for r in fam_rows if r["Eligibility status"].startswith(("Eligible", "Conditionally eligible")))
+                with col:
+                    st.markdown(
+                        f"""
+                        <div class="card-panel" style="padding:12px 14px;">
+                            <span class="badge-purple">{fam_name.upper()}</span>
+                            <div style="margin-top:6px;font-weight:600;color:#FFFFFF;">{elig_cnt}/{len(fam_rows)} Eligible or Conditional</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+            st.markdown("#### Transparent Weighted Ranking")
+            st.info(f"**Weight Sensitivity:** {comp['weight_sensitivity']['rank_stability']}")
+
+            score_rows = []
+            for row in comp["comparison_table"]:
+                det = comp["detailed_scores"][row["Pathway"]]
+                score_rows.append({
+                    "Rank": row["Rank"],
+                    "Pathway": row["Pathway"],
+                    "Weighted Score": det["total_weighted_score"],
+                    "Available-Evidence Normalized": det["available_evidence_normalized_score"],
+                    "Coverage (%)": round(det["evaluated_weight_fraction"] * 100, 1),
+                })
+            score_df = pd.DataFrame(score_rows)
+            st.bar_chart(score_df.set_index("Pathway")[["Weighted Score", "Available-Evidence Normalized"]])
+
+            st.markdown("#### Side-by-Side Comparison of All 10 Valorisation Pathways")
+            comp_df = pd.DataFrame(comp["comparison_table"])
+            st.dataframe(comp_df, width="stretch", hide_index=True)
+
+            t_elig, t_ml, t_nano, t_refs = st.tabs([
+                "Eligibility & Score Explanations",
+                "Gated HTC ML Prediction",
+                "Nanotechnology Evidence",
+                "Citations, DOIs & Research Evidence",
+            ])
+
+            with t_elig:
+                ec1, ec2 = st.columns(2)
+                with ec1:
+                    st.markdown("#### Eligible & Conditionally Eligible Pathways")
+                    for ep in rep["eligible_pathways"]:
+                        badge = "badge-green" if ep["eligibility_status"].startswith("Eligible") else "badge-purple"
+                        st.markdown(f'<span class="{badge}">{ep["family"]}</span> **{ep["pathway"]}** — *{ep["eligibility_status"]}*', unsafe_allow_html=True)
+                        st.caption("; ".join(ep["conditions"]))
+                with ec2:
+                    st.markdown("#### Uncertain or Not Recommended Pathways")
+                    if rep["excluded_or_uncertain_pathways"]:
+                        for up in rep["excluded_or_uncertain_pathways"]:
+                            badge = "badge-red" if "Not recommended" in up["eligibility_status"] else "badge-amber"
+                            st.markdown(f'<span class="{badge}">{up["family"]}</span> **{up["pathway"]}** — *{up["eligibility_status"]}*', unsafe_allow_html=True)
+                            st.caption("; ".join(up["reason"]))
+                    else:
+                        st.caption("None — all 10 pathways are eligible or conditionally eligible.")
+
+                with st.expander("Inspect Per-Pathway Dimension Scores (Missing Dimensions Preserved as Unavailable)"):
+                    for row in comp["comparison_table"]:
+                        p_name = row["Pathway"]
+                        det = comp["detailed_scores"][p_name]
+                        st.markdown(
+                            f"**Rank {row['Rank']}: {p_name}** — "
+                            f"Weighted Total=`{det['total_weighted_score']}`, "
+                            f"Available-Only Normalized=`{det['available_evidence_normalized_score']}`, "
+                            f"Missing=`{', '.join(det['missing_dimensions']) or 'None'}`"
+                        )
+                        dim_rows = [
+                            {
+                                "Dimension": dk,
+                                "Score": f"{dv['score']:.1f}" if dv["available"] and dv["score"] is not None else "Unavailable (not scored)",
+                                "Weight": f"{dv['weight']:.3f}",
+                                "Contribution": f"{dv['weighted_contribution']:.2f}",
+                                "Explanation": dv["explanation"],
+                            }
+                            for dk, dv in det["dimensions"].items()
+                        ]
+                        st.dataframe(pd.DataFrame(dim_rows), width="stretch", hide_index=True)
+
+            with t_ml:
+                st.markdown(
+                    f'<span class="badge-purple">Provenance: {ml["provenance_tag"]}</span> '
+                    f'<span class="badge-amber">{ml["status"]}</span>',
+                    unsafe_allow_html=True,
+                )
+                st.markdown("")
+                if ml.get("applicable"):
+                    st.metric("Preliminary Predicted Hydrochar Yield (HTC Only — NOT Experimental)", f"{ml['predicted_yield_pct']} {ml['target_unit']}")
+                    for w in ml["warnings"]:
+                        st.warning(w)
+                else:
+                    st.info(ml["status"])
+                    for w in ml.get("warnings", []):
+                        st.caption(w)
+
+            with t_nano:
+                nc1, nc2, nc3, nc4 = st.columns(4)
+                nc1.metric("1. Dataset Catalysts", len(nano_sum["dataset_catalysts"]))
+                nc2.metric("2. Verified Literature", len(nano_sum["verified_literature"]))
+                nc3.metric("3. Abstract-Only Leads", len(nano_sum["abstract_leads"]))
+                nc4.metric("4. Unverified Concept Tier", "Always separated")
+
+                if nano_sum["dataset_catalysts"]:
+                    st.markdown("##### Tier 1 — Dataset Catalyst / Support Records")
+                    st.dataframe(pd.DataFrame(nano_sum["dataset_catalysts"]), width="stretch", hide_index=True)
+                if nano_sum["verified_literature"]:
+                    st.markdown("##### Tier 2 — Manually Verified Research-Paper Evidence")
+                    st.dataframe(pd.DataFrame(nano_sum["verified_literature"]), width="stretch", hide_index=True)
+                else:
+                    st.caption("Tier 2: No manually verified peer-reviewed nanotechnology entries matched this material.")
+                if nano_sum["abstract_leads"]:
+                    st.markdown("##### Tier 3 — Abstract-Only Research Leads (Full-Text Verification Pending)")
+                    leads_df = pd.DataFrame(nano_sum["abstract_leads"])
+                    lead_cols = [c for c in ["source_title", "material_or_nanomaterial", "doi_or_url", "evidence_level"] if c in leads_df.columns]
+                    st.dataframe(leads_df[lead_cols], width="stretch", hide_index=True)
+                st.info("Tier 4 (Unverified conceptual opportunities) is never promoted as validated performance; dosage, recovery, and toxicity require experimental proof.")
+
+            with t_refs:
+                st.markdown("#### Supporting Sources, DOIs & Evidence Labels")
+                if rep["source_references"]:
+                    for ref in rep["source_references"]:
+                        src_title = str(ref.get("source") or "Untitled source")
+                        ev_type = str(ref.get("evidence_type") or "Evidence level unverified")
+                        doi_href = _format_doi_url(ref.get("doi_or_url"))
+                        if doi_href:
+                            st.markdown(f"- **{src_title}** — `{ev_type}` | [{ref.get('doi_or_url')}]({doi_href})")
+                        else:
+                            st.markdown(f"- **{src_title}** — `{ev_type}` | DOI unavailable")
+                else:
+                    st.info("No matching source references found in current corpus.")
+                st.markdown("#### Assumptions & Scientific Limitations")
+                for lim in rep["assumptions_and_limitations"]:
+                    st.write(f"• {lim}")
+
+            st.divider()
+            st.markdown("#### 4. Explore Research Evidence for This Material")
+            st.caption(
+                f"Search OpenAlex/Crossref or query local literature abstracts for '{wi_active.material_name}' with evidence-level tagging."
+            )
+            st.button(
+                "Explore Research Evidence in AI Research Discovery",
+                type="primary",
+                on_click=_go_to_research_discovery,
+            )
+
+            st.divider()
+            st.subheader("Downloadable Traceable Reports")
+            ex1, ex2, ex3, ex4 = st.columns(4)
+            ex1.download_button(
+                "Pathway Comparison CSV",
+                data=build_pathway_comparison_export_csv(rep),
+                file_name="pathway_comparison_report.csv",
+                mime="text/csv",
+            )
+            ex2.download_button(
+                "Waste Characterisation MD",
+                data=build_characterisation_export_md(rep),
+                file_name="waste_characterisation_report.md",
+                mime="text/markdown",
+            )
+            ex3.download_button(
+                "Evidence & Citations CSV",
+                data=build_evidence_citation_export_csv(rep),
+                file_name="evidence_citation_report.csv",
+                mime="text/csv",
+            )
+            ex4.download_button(
+                "Decision-Support Summary MD",
+                data=build_decision_summary_md(rep),
+                file_name="decision_support_summary.md",
+                mime="text/markdown",
+            )
 
 
 # ==========================================================
@@ -1168,19 +1229,27 @@ elif selected_page == "AI Research Discovery and Evidence":
                 st.caption("Source warnings: " + "; ".join(live_diag["source_errors"]))
 
             if live_recs:
-                live_df = pd.DataFrame(live_recs)
-                if "relevant_pathways" in live_df.columns:
-                    live_df["relevant_pathways"] = live_df["relevant_pathways"].apply(
-                        lambda p: ", ".join(p) if isinstance(p, list) and p else "General valorization only"
-                    )
-                cols_show = [c for c in ["title", "year", "source", "doi", "evidence_level", "full_text_status", "relevant_pathways", "relevance_score"] if c in live_df.columns]
-                st.dataframe(live_df[cols_show], width="stretch", hide_index=True)
+                essential_rows = []
+                for rec in live_recs:
+                    pathways_list = rec.get("relevant_pathways") or []
+                    doi_href = _format_doi_url(rec.get("doi")) or _format_doi_url(rec.get("landing_page"))
+                    essential_rows.append({
+                        "Title": rec.get("title") or "Untitled",
+                        "DOI / Source Link": doi_href or "Unavailable",
+                        "Evidence Availability": f"{rec.get('evidence_level', 'Unverified')} ({rec.get('full_text_status', 'Full text not established')})",
+                        "Relevant Pathways": ", ".join(pathways_list) if pathways_list else "General valorization only",
+                    })
+                st.dataframe(
+                    pd.DataFrame(essential_rows),
+                    width="stretch",
+                    hide_index=True,
+                    column_config={"DOI / Source Link": st.column_config.LinkColumn("DOI / Source Link")},
+                )
 
                 for rec in live_recs:
                     ev_lvl = str(rec.get("evidence_level") or "Evidence level unverified")
                     ft_stat = str(rec.get("full_text_status") or "Full text not established")
-                    doi_val = str(rec.get("doi") or "").strip()
-                    doi_link = f"https://doi.org/{doi_val}" if doi_val and not doi_val.startswith("http") else doi_val
+                    doi_href = _format_doi_url(rec.get("doi")) or _format_doi_url(rec.get("landing_page"))
                     badge_cls = "badge-amber" if "abstract" in ev_lvl.lower() or "metadata" in ev_lvl.lower() else "badge-green"
                     pathways_list = rec.get("relevant_pathways") or []
                     pathway_badge = (
@@ -1188,20 +1257,18 @@ elif selected_page == "AI Research Discovery and Evidence":
                         if pathways_list
                         else "General valorization / compound recovery only"
                     )
-                    with st.expander(f"{rec.get('title')} ({rec.get('year') or 'n.d.'}) — {ev_lvl}"):
+                    with st.expander(f"{rec.get('title')} — {ev_lvl}"):
                         st.markdown(
                             f'<span class="{badge_cls}">{ev_lvl}</span> '
                             f'<span class="badge-purple">{ft_stat}</span> '
                             f'<span class="badge-green">{pathway_badge}</span>',
                             unsafe_allow_html=True,
                         )
-                        if doi_link:
-                            st.markdown(f"**DOI / Link:** [{doi_val}]({doi_link}) | **Authors:** {rec.get('authors') or 'Unavailable'}")
+                        if doi_href:
+                            st.markdown(f"**DOI / Source Link:** [{doi_href}]({doi_href})")
                         else:
-                            st.write(f"**DOI:** Unavailable | **Authors:** {rec.get('authors') or 'Unavailable'}")
-                        if rec.get("matched_domain_terms"):
-                            st.caption("Matched valorization context: " + ", ".join(rec["matched_domain_terms"][:8]))
-                        st.write(rec.get("abstract") or "Metadata-only record (no abstract returned).")
+                            st.write("**DOI / Source Link:** Unavailable")
+                        st.write(rec.get("abstract") or "Metadata-only record (abstract not available).")
             else:
                 st.info(
                     f"{NO_RELEVANT_EVIDENCE_MESSAGE} "
@@ -1210,7 +1277,9 @@ elif selected_page == "AI Research Discovery and Evidence":
 
             if live_diag.get("excluded_records"):
                 with st.expander(f"Excluded Retrieved Records ({len(live_diag['excluded_records'])}) — Unverified Search Leads (Not Used as Evidence)"):
-                    st.dataframe(pd.DataFrame(live_diag["excluded_records"]), width="stretch", hide_index=True)
+                    excl_df = pd.DataFrame(live_diag["excluded_records"])
+                    excl_cols = [c for c in ["title", "doi", "exclusion_reason"] if c in excl_df.columns]
+                    st.dataframe(excl_df[excl_cols], width="stretch", hide_index=True)
         elif live_recs:
             st.subheader(f"Live Discovery Results: {st.session_state.get('live_discovery_material', '')}")
             abs_cnt = sum(1 for r in live_recs if str(r.get("abstract") or "").strip())
@@ -1219,12 +1288,19 @@ elif selected_page == "AI Research Discovery and Evidence":
             rc1.metric("Validated Relevant", len(live_recs))
             rc2.metric("Abstract-Only Records", abs_cnt)
             rc3.metric("Metadata-Only Records", meta_cnt)
-            live_df = pd.DataFrame(live_recs)
-            cols_show = [c for c in ["title", "year", "source", "doi", "evidence_level", "full_text_status", "relevance_score"] if c in live_df.columns]
-            st.dataframe(live_df[cols_show], width="stretch", hide_index=True)
+            essential_rows = [
+                {
+                    "Title": rec.get("title") or "Untitled",
+                    "DOI / Source Link": _format_doi_url(rec.get("doi")) or _format_doi_url(rec.get("landing_page")) or "Unavailable",
+                    "Evidence Availability": str(rec.get("evidence_level") or "Unverified"),
+                }
+                for rec in live_recs
+            ]
+            st.dataframe(pd.DataFrame(essential_rows), width="stretch", hide_index=True)
         elif not discovery_csv_df.empty:
             st.subheader("Previously Saved Discovery Report")
-            st.dataframe(discovery_csv_df, width="stretch", hide_index=True)
+            saved_cols = [c for c in ["title", "doi", "evidence_access", "full_text_status"] if c in discovery_csv_df.columns]
+            st.dataframe(discovery_csv_df[saved_cols] if saved_cols else discovery_csv_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download Discovery CSV",
                 data=discovery_csv_df.to_csv(index=False).encode("utf-8"),
@@ -1280,16 +1356,17 @@ elif selected_page == "AI Research Discovery and Evidence":
 
             if interp.source_references:
                 st.markdown("**Source References**")
-                st.dataframe(pd.DataFrame(interp.source_references).fillna("Unavailable"), width="stretch", hide_index=True)
+                ref_df = pd.DataFrame(interp.source_references).fillna("Unavailable")
+                ref_cols = [c for c in ["title", "document_title", "source_document", "doi", "evidence_level"] if c in ref_df.columns]
+                st.dataframe(ref_df[ref_cols] if ref_cols else ref_df, width="stretch", hide_index=True)
 
             for i, item in enumerate(rag_res.evidence_items, start=1):
                 with st.expander(f"Passage {i}: {item.document_title or item.source_document} [{item.evidence_level}]"):
-                    doi_str = str(item.doi or "").strip()
-                    if doi_str:
-                        doi_href = doi_str if doi_str.startswith("http") else f"https://doi.org/{doi_str}"
-                        st.markdown(f"**DOI:** [{doi_str}]({doi_href}) | **Relevance Score:** {item.relevance_score}")
+                    doi_href = _format_doi_url(item.doi)
+                    if doi_href:
+                        st.markdown(f"**DOI / Link:** [{item.doi}]({doi_href})")
                     else:
-                        st.write(f"**DOI:** Unavailable | **Relevance Score:** {item.relevance_score}")
+                        st.write("**DOI / Link:** Unavailable")
                     st.write(item.supporting_passage)
                     st.caption(item.limitations_or_uncertainty)
 
@@ -1300,7 +1377,7 @@ elif selected_page == "AI Research Discovery and Evidence":
             results_list = evidence_report["results"]
             mat_names = [r.get("material", "") for r in results_list]
             default_idx = mat_names.index(active_wi.material_name) if active_wi.material_name in mat_names else 0
-            sel_mat = st.selectbox("Select catalogue material", mat_names, index=default_idx)
+            sel_mat = st.selectbox("Select pre-extracted material", mat_names, index=default_idx)
             sel_res = next((r for r in results_list if r.get("material") == sel_mat), None)
             if sel_res:
                 st.markdown(
@@ -1315,236 +1392,11 @@ elif selected_page == "AI Research Discovery and Evidence":
                         for ev in dim.get("evidence", []):
                             st.markdown(f"**{ev.get('document_title') or ev.get('source_document')}** — `{ev.get('evidence_level')}`")
                             st.write(ev.get("finding", ""))
-                            st.caption(f"DOI: {ev.get('doi') or 'Unavailable'} | Score: {ev.get('relevance_score')}")
-
-
-# ==========================================================
-# 11. PAGE 6 — MULTI-PATHWAY DECISION SUPPORT
-# ==========================================================
-
-elif selected_page == "Multi-Pathway Decision Support":
-    render_page_header(
-        "🧭 Multi-Pathway Valorization Decision Support",
-        "Evidence-grounded 10-pathway eligibility, transparent weighted ranking, stratified dataset yields, gated HTC ML, and traceable exports.",
-    )
-
-    wi: WasteInput = st.session_state["waste_input"]
-    with st.container(border=True):
-        st.markdown(f"**Active Waste Material:** `{wi.material_name}` ({wi.category or 'Unspecified'})")
-        with st.expander("Configure Scoring Weights (Normalized Automatically)"):
-            wc1, wc2, wc3 = st.columns(3)
-            w_fc = wc1.slider("Feedstock Compatibility", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["feedstock_compatibility"]), 0.05)
-            w_ev = wc2.slider("Experimental Evidence Strength", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["experimental_evidence_strength"]), 0.05)
-            w_pf = wc3.slider("Conversion Performance", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["reported_conversion_performance"]), 0.05)
-            wc4, wc5, wc6 = st.columns(3)
-            w_pc = wc4.slider("Process Compatibility", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["process_condition_compatibility"]), 0.05)
-            w_env = wc5.slider("Environmental Info Availability", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["environmental_info_availability"]), 0.025)
-            w_econ = wc6.slider("Economic Info Availability", 0.0, 1.0, float(DEFAULT_SCORING_WEIGHTS["economic_info_availability"]), 0.025)
-            custom_weights = {
-                "feedstock_compatibility": w_fc,
-                "experimental_evidence_strength": w_ev,
-                "reported_conversion_performance": w_pf,
-                "process_condition_compatibility": w_pc,
-                "environmental_info_availability": w_env,
-                "economic_info_availability": w_econ,
-            }
-
-        run_ds = st.button("Run Multi-Pathway Decision-Support Evaluation", type="primary")
-
-    weights_zero_fallback = sum(custom_weights.values()) <= 0
-    if run_ds and weights_zero_fallback:
-        st.warning("All scoring weights were set to 0. Reverted safely to default scoring weights.")
-
-    if run_ds or st.session_state["decision_report"] is None:
-        session_idx = _build_session_rag_index(base_rag_index, st.session_state.get("live_discovery_records", []))
-        st.session_state["decision_report"] = evaluate_waste_valorisation(
-            waste_input=wi,
-            scoring_weights=DEFAULT_SCORING_WEIGHTS if weights_zero_fallback else custom_weights,
-            rag_index=session_idx,
-        )
-
-    rep = st.session_state["decision_report"]
-    if rep:
-        char = rep["waste_characterisation"]
-        comp = rep["ranked_comparison"]
-        ml = rep["ml_assessment"]
-        nano_sum = rep["nanotechnology_summary"]
-
-        # Summary KPIs
-        k1, k2, k3, k4 = st.columns(4)
-        k1.metric("Eligible / Conditional Pathways", len(rep["eligible_pathways"]))
-        k2.metric("Uncertain / Not Recommended", len(rep["excluded_or_uncertain_pathways"]))
-        k3.metric("Top Ranked (Current Weights)", comp["weight_sensitivity"]["top_ranked_primary"])
-        k4.metric("Input Completeness", f"{char['completeness_fraction'] * 100:.0f}%")
-
-        cls_badges = " ".join(f'<span class="badge-green">{c}</span>' for c in char["classifications"])
-        st.markdown(f"**Feedstock Classifications:** {cls_badges}", unsafe_allow_html=True)
-        st.markdown("")
-        for w in rep["missing_data_warnings"]:
-            st.warning(w)
-
-        # Pathway family eligibility strip
-        fam_cols = st.columns(3)
-        for col, fam_name in zip(fam_cols, ["Biological", "Thermochemical", "Nano-enabled"]):
-            fam_rows = [r for r in comp["comparison_table"] if r["Pathway family"] == fam_name]
-            elig_cnt = sum(1 for r in fam_rows if r["Eligibility status"].startswith(("Eligible", "Conditionally eligible")))
-            with col:
-                st.markdown(
-                    f"""
-                    <div class="card-panel" style="padding:12px 14px;">
-                        <span class="badge-purple">{fam_name.upper()}</span>
-                        <div style="margin-top:6px;font-weight:600;color:#FFFFFF;">{elig_cnt}/{len(fam_rows)} Eligible or Conditional</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-
-        # Charts & Ranking
-        st.subheader("Transparent Weighted Ranking")
-        st.info(f"**Weight Sensitivity:** {comp['weight_sensitivity']['rank_stability']}")
-
-        score_rows = []
-        for row in comp["comparison_table"]:
-            det = comp["detailed_scores"][row["Pathway"]]
-            score_rows.append({
-                "Rank": row["Rank"],
-                "Pathway": row["Pathway"],
-                "Weighted Score": det["total_weighted_score"],
-                "Available-Evidence Normalized": det["available_evidence_normalized_score"],
-                "Coverage (%)": round(det["evaluated_weight_fraction"] * 100, 1),
-            })
-        score_df = pd.DataFrame(score_rows)
-        st.bar_chart(score_df.set_index("Pathway")[["Weighted Score", "Available-Evidence Normalized"]])
-
-        # Side-by-side Comparison of All 10 Pathways
-        st.subheader("Side-by-Side Comparison of All 10 Valorization Pathways")
-        comp_df = pd.DataFrame(comp["comparison_table"])
-        st.dataframe(comp_df, width="stretch", hide_index=True)
-
-        t_elig, t_ml, t_nano, t_refs = st.tabs([
-            "Eligibility & Score Explanations",
-            "Gated HTC ML Prediction",
-            "Nanotechnology Evidence",
-            "Citations, DOIs & Limitations",
-        ])
-
-        with t_elig:
-            ec1, ec2 = st.columns(2)
-            with ec1:
-                st.markdown("#### Eligible & Conditionally Eligible Pathways")
-                for ep in rep["eligible_pathways"]:
-                    badge = "badge-green" if ep["eligibility_status"].startswith("Eligible") else "badge-purple"
-                    st.markdown(f'<span class="{badge}">{ep["family"]}</span> **{ep["pathway"]}** — *{ep["eligibility_status"]}*', unsafe_allow_html=True)
-                    st.caption("; ".join(ep["conditions"]))
-            with ec2:
-                st.markdown("#### Uncertain or Not Recommended Pathways")
-                if rep["excluded_or_uncertain_pathways"]:
-                    for up in rep["excluded_or_uncertain_pathways"]:
-                        badge = "badge-red" if "Not recommended" in up["eligibility_status"] else "badge-amber"
-                        st.markdown(f'<span class="{badge}">{up["family"]}</span> **{up["pathway"]}** — *{up["eligibility_status"]}*', unsafe_allow_html=True)
-                        st.caption("; ".join(up["reason"]))
-                else:
-                    st.caption("None — all 10 pathways are eligible or conditionally eligible.")
-
-            with st.expander("Inspect Per-Pathway Dimension Scores (Missing Dimensions Preserved as Unavailable)"):
-                for row in comp["comparison_table"]:
-                    p_name = row["Pathway"]
-                    det = comp["detailed_scores"][p_name]
-                    st.markdown(
-                        f"**Rank {row['Rank']}: {p_name}** — "
-                        f"Weighted Total=`{det['total_weighted_score']}`, "
-                        f"Available-Only Normalized=`{det['available_evidence_normalized_score']}`, "
-                        f"Missing=`{', '.join(det['missing_dimensions']) or 'None'}`"
-                    )
-                    dim_rows = [
-                        {
-                            "Dimension": dk,
-                            "Score": f"{dv['score']:.1f}" if dv["available"] and dv["score"] is not None else "Unavailable (not scored)",
-                            "Weight": f"{dv['weight']:.3f}",
-                            "Contribution": f"{dv['weighted_contribution']:.2f}",
-                            "Explanation": dv["explanation"],
-                        }
-                        for dk, dv in det["dimensions"].items()
-                    ]
-                    st.dataframe(pd.DataFrame(dim_rows), width="stretch", hide_index=True)
-
-        with t_ml:
-            st.markdown(
-                f'<span class="badge-purple">Provenance: {ml["provenance_tag"]}</span> '
-                f'<span class="badge-amber">{ml["status"]}</span>',
-                unsafe_allow_html=True,
-            )
-            st.markdown("")
-            if ml.get("applicable"):
-                st.metric("Preliminary Predicted Hydrochar Yield (HTC Only — NOT Experimental)", f"{ml['predicted_yield_pct']} {ml['target_unit']}")
-                for w in ml["warnings"]:
-                    st.warning(w)
-            else:
-                st.info(ml["status"])
-                for w in ml.get("warnings", []):
-                    st.caption(w)
-
-        with t_nano:
-            nc1, nc2, nc3, nc4 = st.columns(4)
-            nc1.metric("1. Dataset Catalysts", len(nano_sum["dataset_catalysts"]))
-            nc2.metric("2. Verified Literature", len(nano_sum["verified_literature"]))
-            nc3.metric("3. Abstract-Only Leads", len(nano_sum["abstract_leads"]))
-            nc4.metric("4. Unverified Concept Tier", "Always separated")
-
-            if nano_sum["dataset_catalysts"]:
-                st.markdown("##### Tier 1 — Dataset Catalyst / Support Records")
-                st.dataframe(pd.DataFrame(nano_sum["dataset_catalysts"]), width="stretch", hide_index=True)
-            if nano_sum["verified_literature"]:
-                st.markdown("##### Tier 2 — Manually Verified Research-Paper Evidence")
-                st.dataframe(pd.DataFrame(nano_sum["verified_literature"]), width="stretch", hide_index=True)
-            else:
-                st.caption("Tier 2: No manually verified peer-reviewed nanotechnology entries matched this material.")
-            if nano_sum["abstract_leads"]:
-                st.markdown("##### Tier 3 — Abstract-Only Research Leads (Full-Text Verification Pending)")
-                leads_df = pd.DataFrame(nano_sum["abstract_leads"])
-                lead_cols = [c for c in ["source_title", "material_or_nanomaterial", "doi_or_url", "evidence_level"] if c in leads_df.columns]
-                st.dataframe(leads_df[lead_cols], width="stretch", hide_index=True)
-            st.info("Tier 4 (Unverified conceptual opportunities) is never promoted as validated performance; dosage, recovery, and toxicity require experimental proof.")
-
-        with t_refs:
-            st.markdown("#### Supporting Sources, DOIs & Licenses")
-            if rep["source_references"]:
-                refs_df = pd.DataFrame(rep["source_references"]).fillna("Not specified")
-                st.dataframe(refs_df, width="stretch", hide_index=True)
-            else:
-                st.info("No matching source references found in current corpus.")
-            st.markdown("#### Assumptions & Scientific Limitations")
-            for lim in rep["assumptions_and_limitations"]:
-                st.write(f"• {lim}")
-
-        # Traceable Exports
-        st.divider()
-        st.subheader("Downloadable Traceable Reports")
-        ex1, ex2, ex3, ex4 = st.columns(4)
-        ex1.download_button(
-            "Pathway Comparison CSV",
-            data=build_pathway_comparison_export_csv(rep),
-            file_name="pathway_comparison_report.csv",
-            mime="text/csv",
-        )
-        ex2.download_button(
-            "Waste Characterisation MD",
-            data=build_characterisation_export_md(rep),
-            file_name="waste_characterisation_report.md",
-            mime="text/markdown",
-        )
-        ex3.download_button(
-            "Evidence & Citations CSV",
-            data=build_evidence_citation_export_csv(rep),
-            file_name="evidence_citation_report.csv",
-            mime="text/csv",
-        )
-        ex4.download_button(
-            "Decision-Support Summary MD",
-            data=build_decision_summary_md(rep),
-            file_name="decision_support_summary.md",
-            mime="text/markdown",
-        )
+                            doi_href = _format_doi_url(ev.get("doi"))
+                            if doi_href:
+                                st.markdown(f"DOI: [{ev.get('doi')}]({doi_href})")
+                            else:
+                                st.caption("DOI: Unavailable")
 
 
 # ==========================================================
@@ -1695,27 +1547,6 @@ elif selected_page == "Nanotechnology Assessment":
     c4.metric("4. Unverified Opportunities", t4.get("record_count", 0))
 
     cat_assess = nano_data.get("catalogue_material_assessment", {})
-    if cat_assess.get("catalogue_available"):
-        cov_df = pd.DataFrame([
-            {
-                "Evidence Tier": "Dataset Records",
-                "Materials": int(cat_assess.get("materials_with_dataset_records", 0)),
-            },
-            {
-                "Evidence Tier": "Verified Literature",
-                "Materials": int(cat_assess.get("materials_with_verified_literature", 0)),
-            },
-            {
-                "Evidence Tier": "Abstract-Only Leads",
-                "Materials": int(cat_assess.get("materials_with_abstract_leads_only", 0)),
-            },
-            {
-                "Evidence Tier": "No Match Yet",
-                "Materials": int(cat_assess.get("materials_without_matching_evidence", 0)),
-            },
-        ])
-        st.markdown("##### 27-Material Nanotechnology Evidence Coverage")
-        st.bar_chart(cov_df.set_index("Evidence Tier")["Materials"])
 
     tab_t1, tab_t2, tab_t3, tab_t4, tab_cat = st.tabs([
         "1. Dataset Catalysts",
