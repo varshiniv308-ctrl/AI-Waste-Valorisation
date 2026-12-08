@@ -398,27 +398,14 @@ def _format_property_unit(field_name: str) -> str:
 def _init_session_state() -> None:
     if "active_page" not in st.session_state or st.session_state["active_page"] not in PAGES:
         st.session_state["active_page"] = PAGES[0]
-    if "waste_input" not in st.session_state:
+    # Start with a genuinely blank form. No feedstock or laboratory values
+    # are assumed; the researcher must enter or load an actual source record.
+    if st.session_state.get("waste_input_form_version") != 2:
         st.session_state["waste_input"] = WasteInput(
-            material_name="Rice husk",
-            category="Agricultural residue",
-            moisture_wt_pct=10.5,
-            ash_wt_pct=18.2,
-            volatile_matter_wt_pct=63.0,
-            fixed_carbon_wt_pct=18.8,
-            carbon_wt_pct=39.8,
-            hydrogen_wt_pct=5.1,
-            nitrogen_wt_pct=0.4,
-            oxygen_wt_pct=36.5,
-            cellulose_wt_pct=35.0,
-            hemicellulose_wt_pct=20.0,
-            lignin_wt_pct=21.0,
-            quantity_value=10.0,
-            quantity_unit="tonnes",
-            target_temperature_c=220.0,
-            target_residence_min=60.0,
-            target_biomass_to_water_ratio=0.1,
+            material_name="",
+            category=None,
         )
+        st.session_state["waste_input_form_version"] = 2
     if "live_discovery_records" not in st.session_state:
         st.session_state["live_discovery_records"] = []
     if "live_discovery_material" not in st.session_state:
