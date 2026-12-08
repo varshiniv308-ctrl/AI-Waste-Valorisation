@@ -41,6 +41,8 @@ from waste_val.research_discovery import (
     NO_RELEVANT_EVIDENCE_MESSAGE,
     discover_research,
     discover_research_with_diagnostics,
+    search_openalex,
+    search_crossref,
 )
 from waste_val.research_rag import (
     RESEARCH_THEMES,
@@ -53,6 +55,39 @@ from waste_val.research_rag import (
 # ==========================================================
 # 1. PROJECT PATHS & PAGE CONFIG
 # ==========================================================
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _cached_openalex_records(material: str, max_results: int) -> list[dict[str, Any]]:
+    """Cache successful OpenAlex responses only; exceptions are not cached."""
+    records, error = search_openalex(material, max_results=max_results)
+    if error:
+        raise RuntimeError(error)
+    return records
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _cached_crossref_records(material: str, max_results: int) -> list[dict[str, Any]]:
+    """Cache successful Crossref responses only; exceptions are not cached."""
+    records, error = search_crossref(material, max_results=max_results)
+    if error:
+        raise RuntimeError(error)
+    return records
+
+
+def _openalex_with_cache(material: str, max_results: int):
+    try:
+        return _cached_openalex_records(material, max_results), None
+    except Exception as exc:
+        return [], f"OpenAlex unavailable: {exc}"
+
+
+def _crossref_with_cache(material: str, max_results: int):
+    try:
+        return _cached_crossref_records(material, max_results), None
+    except Exception as exc:
+        return [], f"Crossref unavailable: {exc}"
+
 
 DATA_DIR = ROOT / "data"
 DATASET_DIR = DATA_DIR / "datasets"
@@ -1193,7 +1228,7 @@ elif selected_page == "AI Research Discovery and Evidence":
                 st.warning("Please enter a valid waste material name to search.")
             else:
                 try:
-                    diag = _cached_research_discovery(search_mat.strip(), max_res)
+                    diag = discover_research_with_diagnostics(\n                        search_mat.strip(),\n                        max_results=max_res,\n                        save_outputs=False,\n                        openalex_fn=_openalex_with_cache,\n                        crossref_fn=_crossref_with_cache,\n                    )
                     found = diag["relevant_records"]
                     st.session_state["live_discovery_records"] = found
                     st.session_state["live_discovery_material"] = diag["material"]
