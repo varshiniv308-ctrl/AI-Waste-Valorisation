@@ -453,6 +453,9 @@ def test_onion_peel_antioxidant_retained_without_overclaiming_pathways() -> None
 
 
 def test_openalex_remains_usable_when_crossref_returns_429_or_503(monkeypatch: pytest.MonkeyPatch) -> None:
+    from waste_val.research_discovery import CROSSREF_URL, _PROVIDER_COOLDOWNS
+
+    _PROVIDER_COOLDOWNS.clear()
     resp_429 = MagicMock()
     resp_429.status_code = 429
     resp_429.headers = {"Retry-After": "60"}
@@ -461,6 +464,7 @@ def test_openalex_remains_usable_when_crossref_returns_429_or_503(monkeypatch: p
     cr_records_429, cr_err_429 = search_crossref("orange peel", max_results=5)
     assert cr_records_429 == []
     assert cr_err_429 is not None and "429" in cr_err_429 and "Retry-After=60s" in cr_err_429
+    _PROVIDER_COOLDOWNS.pop(CROSSREF_URL, None)
 
     resp_503 = MagicMock()
     resp_503.status_code = 503
@@ -471,6 +475,7 @@ def test_openalex_remains_usable_when_crossref_returns_429_or_503(monkeypatch: p
     assert cr_records_503 == []
     assert sleep_calls == [1.0]
     assert cr_err_503 is not None and "503" in cr_err_503
+    _PROVIDER_COOLDOWNS.pop(CROSSREF_URL, None)
 
     oa_paper = {
         "title": "Orange peel hydrothermal carbonization",
