@@ -22,6 +22,14 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+# Streamlit Cloud secrets are not automatically exposed as environment variables.
+for _secret_name in ("WASTE_RESEARCH_CONTACT_EMAIL", "OPENALEX_API_KEY"):
+    try:
+        if _secret_name in st.secrets and st.secrets[_secret_name]:
+            os.environ[_secret_name] = str(st.secrets[_secret_name])
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parent
 SRC_DIR = ROOT / "src"
 if str(SRC_DIR) not in sys.path:
@@ -41,6 +49,8 @@ from waste_val.research_discovery import (
     NO_RELEVANT_EVIDENCE_MESSAGE,
     discover_research,
     discover_research_with_diagnostics,
+    search_openalex,
+    search_crossref,
 )
 from waste_val.research_rag import (
     RESEARCH_THEMES,
@@ -53,6 +63,39 @@ from waste_val.research_rag import (
 # ==========================================================
 # 1. PROJECT PATHS & PAGE CONFIG
 # ==========================================================
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _cached_openalex_records(material: str, max_results: int) -> list[dict[str, Any]]:
+    """Cache successful OpenAlex responses only; exceptions are not cached."""
+    records, error = search_openalex(material, max_results=max_results)
+    if error:
+        raise RuntimeError(error)
+    return records
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _cached_crossref_records(material: str, max_results: int) -> list[dict[str, Any]]:
+    """Cache successful Crossref responses only; exceptions are not cached."""
+    records, error = search_crossref(material, max_results=max_results)
+    if error:
+        raise RuntimeError(error)
+    return records
+
+
+def _openalex_with_cache(material: str, max_results: int):
+    try:
+        return _cached_openalex_records(material, max_results), None
+    except Exception as exc:
+        return [], f"OpenAlex unavailable: {exc}"
+
+
+def _crossref_with_cache(material: str, max_results: int):
+    try:
+        return _cached_crossref_records(material, max_results), None
+    except Exception as exc:
+        return [], f"Crossref unavailable: {exc}"
+
 
 DATA_DIR = ROOT / "data"
 DATASET_DIR = DATA_DIR / "datasets"
@@ -1193,7 +1236,13 @@ elif selected_page == "AI Research Discovery and Evidence":
                 st.warning("Please enter a valid waste material name to search.")
             else:
                 try:
-                    diag = discover_research_with_diagnostics(search_mat.strip(), max_results=max_res, save_outputs=False)
+                    diag = discover_research_with_diagnostics(
+                        search_mat.strip(),
+                        max_results=max_res,
+                        save_outputs=False,
+                        openalex_fn=_openalex_with_cache,
+                        crossref_fn=_crossref_with_cache,
+                    )
                     found = diag["relevant_records"]
                     st.session_state["live_discovery_records"] = found
                     st.session_state["live_discovery_material"] = diag["material"]
@@ -1204,6 +1253,12 @@ elif selected_page == "AI Research Discovery and Evidence":
                             f"Retrieved {diag['retrieved_count']} unique record(s); "
                             f"validated {len(found)} material-relevant record(s) for '{diag['material']}' "
                             f"({diag['excluded_count']} excluded as irrelevant)."
+                        )
+                    elif diag.get("source_errors") and diag.get("retrieved_count", 0) == 0:
+                        st.warning(
+                            "Live scholarly services are temporarily unavailable or rate-limited. "
+                            "No live records were retrieved. Wait for the provider cooldown before retrying; "
+                            "the local literature corpus and Local RAG Q&A remain available."
                         )
                     else:
                         st.warning(NO_RELEVANT_EVIDENCE_MESSAGE)

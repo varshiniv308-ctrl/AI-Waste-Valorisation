@@ -16,7 +16,9 @@ full-text access, or scrape publisher sites.
 from __future__ import annotations
 
 import argparse
+import email.utils
 import html
+import os
 import re
 import time
 from pathlib import Path
@@ -33,11 +35,97 @@ CATALOGUE_FILE = REPORT_DIR / "waste_material_catalogue.csv"
 OPENALEX_URL = "https://api.openalex.org/works"
 CROSSREF_URL = "https://api.crossref.org/works"
 
-HEADERS = {
-    "User-Agent": "AI-Waste-Valorisation-Research/1.0 (mailto:research@example.org)"
-}
+# Set WASTE_RESEARCH_CONTACT_EMAIL in Streamlit Secrets or the environment.
+# A project contact helps scholarly providers identify requests from this app.
+CONTACT_EMAIL = os.getenv("WASTE_RESEARCH_CONTACT_EMAIL", "").strip()
+OPENALEX_API_KEY = os.getenv("OPENALEX_API_KEY", "").strip()
+USER_AGENT = "AI-Waste-Valorisation-Research/1.1"
+if CONTACT_EMAIL and "@" in CONTACT_EMAIL:
+    USER_AGENT += f" (mailto:{CONTACT_EMAIL})"
+HEADERS = {"User-Agent": USER_AGENT}
 
-TIMEOUT = 30
+TIMEOUT = 20
+DEFAULT_RETRIES = 2
+MAX_RETRY_DELAY = 20.0
+_PROVIDER_COOLDOWNS: dict[str, float] = {}
+
+
+def _requested_retry_after(response: requests.Response) -> float | None:
+    """Parse Retry-After as seconds or an HTTP date."""
+    raw = clean_text((getattr(response, "headers", {}) or {}).get("Retry-After"))
+    if not raw:
+        return None
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        try:
+            retry_at = email.utils.parsedate_to_datetime(raw)
+            return max(0.0, retry_at.timestamp() - time.time())
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+
+def _retry_delay(response: requests.Response, attempt: int) -> float:
+    """Return a bounded delay, honouring both numeric and HTTP-date Retry-After."""
+    raw = clean_text((getattr(response, "headers", {}) or {}).get("Retry-After"))
+    if raw:
+        try:
+            delay = float(raw)
+        except ValueError:
+            try:
+                retry_at = email.utils.parsedate_to_datetime(raw)
+                delay = max(0.0, retry_at.timestamp() - time.time())
+            except (TypeError, ValueError, OverflowError):
+                delay = min(2.0 ** attempt, MAX_RETRY_DELAY)
+    else:
+        delay = min(2.0 ** attempt, MAX_RETRY_DELAY)
+    return min(max(delay, 0.0), MAX_RETRY_DELAY)
+
+
+def _get_with_rate_limit_retry(
+    url: str,
+    *,
+    params: dict[str, Any],
+    max_retries: int = DEFAULT_RETRIES,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> requests.Response:
+    """GET with bounded backoff and a provider-wide in-process cooldown."""
+    cooldown_remaining = _PROVIDER_COOLDOWNS.get(url, 0.0) - time.monotonic()
+    if cooldown_remaining > 0:
+        raise requests.HTTPError(
+            f"HTTP 429 provider cooldown active; retry in about "
+            f"{int(cooldown_remaining) + 1} second(s)."
+        )
+
+    for attempt in range(max_retries + 1):
+        response = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+        status = response.status_code
+        if status not in (429, 500, 502, 503, 504):
+            response.raise_for_status()
+            _PROVIDER_COOLDOWNS.pop(url, None)
+            return response
+
+        retry_after = _requested_retry_after(response)
+        delay = _retry_delay(response, attempt)
+        if status in (429, 503):
+            # Retain a short local cooldown after throttling so repeated users'
+            # button clicks do not immediately hit the same provider again.
+            cooldown = retry_after if retry_after is not None else delay
+            _PROVIDER_COOLDOWNS[url] = time.monotonic() + max(cooldown, 1.0)
+
+        if retry_after is not None and retry_after > MAX_RETRY_DELAY:
+            raise requests.HTTPError(
+                f"HTTP {status} (Retry-After={retry_after:g}s); "
+                "provider cooldown exceeds the automatic retry limit."
+            )
+        if attempt >= max_retries:
+            retry_text = f" (Retry-After={retry_after:g}s)" if retry_after is not None else ""
+            raise requests.HTTPError(
+                f"HTTP {status}{retry_text} after {max_retries} retries."
+            )
+        sleep_fn(delay)
+
+    raise requests.HTTPError("Request retry loop ended unexpectedly.")
 
 OUTPUT_COLUMNS = [
     "material",
@@ -566,20 +654,29 @@ def _extract_metadata_text(paper: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
-def search_openalex(material: str, max_results: int = 10) -> tuple[list[dict[str, Any]], str | None]:
-    """Retrieve scholarly work metadata from OpenAlex."""
+def search_openalex(
+    material: str,
+    max_results: int = 10,
+    max_retries: int = DEFAULT_RETRIES,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Retrieve scholarly work metadata from OpenAlex with bounded rate-limit retries."""
     try:
-        response = requests.get(
+        openalex_params: dict[str, Any] = {
+            "search": material,
+            "per-page": max_results,
+            "sort": "relevance_score:desc",
+        }
+        if OPENALEX_API_KEY:
+            openalex_params["api_key"] = OPENALEX_API_KEY
+        if CONTACT_EMAIL:
+            openalex_params["mailto"] = CONTACT_EMAIL
+        response = _get_with_rate_limit_retry(
             OPENALEX_URL,
-            params={
-                "search": material,
-                "per-page": max_results,
-                "sort": "relevance_score:desc",
-            },
-            headers=HEADERS,
-            timeout=TIMEOUT,
+            params=openalex_params,
+            max_retries=max_retries,
+            sleep_fn=sleep_fn,
         )
-        response.raise_for_status()
 
         results = response.json().get("results", [])
         papers: list[dict[str, Any]] = []
@@ -651,43 +748,22 @@ def search_crossref(
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Retrieve scholarly metadata from Crossref while respecting rate limits and Retry-After."""
     try:
-        response = None
-        for attempt in range(max_retries + 1):
-            response = requests.get(
-                CROSSREF_URL,
-                params={
-                    "query.bibliographic": material,
-                    "rows": max_results,
-                    "select": (
-                        "title,author,published,DOI,type,abstract,"
-                        "URL,container-title,subject"
-                    ),
-                },
-                headers=HEADERS,
-                timeout=TIMEOUT,
-            )
-            if response.status_code in (429, 503):
-                retry_after_raw = clean_text((response.headers or {}).get("Retry-After"))
-                retry_delay: float | None = None
-                try:
-                    if retry_after_raw:
-                        retry_delay = float(retry_after_raw)
-                except ValueError:
-                    retry_delay = None
-
-                if attempt < max_retries and retry_delay is not None and 0.0 < retry_delay <= 2.0:
-                    sleep_fn(retry_delay)
-                    continue
-                return [], (
-                    f"Crossref rate-limited/unavailable (HTTP {response.status_code}"
-                    + (f"; Retry-After={retry_after_raw}s" if retry_after_raw else "")
-                    + ")."
-                )
-            response.raise_for_status()
-            break
-
-        if response is None:
-            return [], "Crossref error: no response received."
+        crossref_params: dict[str, Any] = {
+            "query.bibliographic": material,
+            "rows": max_results,
+            "select": (
+                "title,author,published,DOI,type,abstract,"
+                "URL,container-title,subject"
+            ),
+        }
+        if CONTACT_EMAIL:
+            crossref_params["mailto"] = CONTACT_EMAIL
+        response = _get_with_rate_limit_retry(
+            CROSSREF_URL,
+            params=crossref_params,
+            max_retries=max_retries,
+            sleep_fn=sleep_fn,
+        )
 
         items = response.json().get("message", {}).get("items", [])
         papers: list[dict[str, Any]] = []
