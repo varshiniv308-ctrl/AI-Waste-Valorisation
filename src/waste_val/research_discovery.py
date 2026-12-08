@@ -723,25 +723,19 @@ def search_crossref(
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Retrieve scholarly metadata from Crossref while respecting rate limits and Retry-After."""
     try:
-        response = None
-        for attempt in range(max_retries + 1):
-            response = _get_with_rate_limit_retry(
-                CROSSREF_URL,
-                params={
-                    "query.bibliographic": material,
-                    "rows": max_results,
-                    "select": (
-                        "title,author,published,DOI,type,abstract,"
-                        "URL,container-title,subject"
-                    ),
-                },
-                max_retries=max_retries,
-                sleep_fn=sleep_fn,
-            )
-            break
-
-        if response is None:
-            return [], "Crossref error: no response received."
+        response = _get_with_rate_limit_retry(
+            CROSSREF_URL,
+            params={
+                "query.bibliographic": material,
+                "rows": max_results,
+                "select": (
+                    "title,author,published,DOI,type,abstract,"
+                    "URL,container-title,subject"
+                ),
+            },
+            max_retries=max_retries,
+            sleep_fn=sleep_fn,
+        )
 
         items = response.json().get("message", {}).get("items", [])
         papers: list[dict[str, Any]] = []
