@@ -609,3 +609,42 @@ def test_openalex_stops_after_retry_limit(monkeypatch: pytest.MonkeyPatch) -> No
     assert len(calls) == 2
     assert waits == [20.0]
     assert error is not None and "429" in error
+
+
+def test_openalex_retries_rate_limit_with_bounded_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
+    from waste_val.research_discovery import search_openalex
+
+    limited = MagicMock()
+    limited.status_code = 429
+    limited.headers = {"Retry-After": "3"}
+    ok = MagicMock()
+    ok.status_code = 200
+    ok.json.return_value = {"results": []}
+    responses = iter([limited, ok])
+    monkeypatch.setattr("waste_val.research_discovery.requests.get", lambda *a, **kw: next(responses))
+    waits: list[float] = []
+
+    records, error = search_openalex("rice husk", max_results=5, max_retries=1, sleep_fn=waits.append)
+    assert records == []
+    assert error is None
+    assert waits == [3.0]
+
+
+def test_openalex_stops_when_provider_cooldown_exceeds_retry_budget(monkeypatch: pytest.MonkeyPatch) -> None:
+    from waste_val.research_discovery import search_openalex
+
+    limited = MagicMock()
+    limited.status_code = 429
+    limited.headers = {"Retry-After": "60"}
+    calls: list[int] = []
+    def always_limited(*args, **kwargs):
+        calls.append(1)
+        return limited
+    monkeypatch.setattr("waste_val.research_discovery.requests.get", always_limited)
+    waits: list[float] = []
+
+    records, error = search_openalex("rice husk", max_results=5, max_retries=1, sleep_fn=waits.append)
+    assert records == []
+    assert len(calls) == 1
+    assert waits == []
+    assert error is not None and "429" in error and "Retry-After=60s" in error
