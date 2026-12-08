@@ -16,7 +16,9 @@ full-text access, or scrape publisher sites.
 from __future__ import annotations
 
 import argparse
+import email.utils
 import html
+import os
 import re
 import time
 from pathlib import Path
@@ -33,11 +35,56 @@ CATALOGUE_FILE = REPORT_DIR / "waste_material_catalogue.csv"
 OPENALEX_URL = "https://api.openalex.org/works"
 CROSSREF_URL = "https://api.crossref.org/works"
 
-HEADERS = {
-    "User-Agent": "AI-Waste-Valorisation-Research/1.0 (mailto:research@example.org)"
-}
+# Set WASTE_RESEARCH_CONTACT_EMAIL in Streamlit Secrets or the environment.
+# A project contact helps scholarly providers identify requests from this app.
+CONTACT_EMAIL = os.getenv("WASTE_RESEARCH_CONTACT_EMAIL", "").strip()
+USER_AGENT = "AI-Waste-Valorisation-Research/1.1"
+if CONTACT_EMAIL and "@" in CONTACT_EMAIL:
+    USER_AGENT += f" (mailto:{CONTACT_EMAIL})"
+HEADERS = {"User-Agent": USER_AGENT}
 
-TIMEOUT = 30
+TIMEOUT = 20
+DEFAULT_RETRIES = 2
+MAX_RETRY_DELAY = 20.0
+
+
+def _retry_delay(response: requests.Response, attempt: int) -> float:
+    """Return a bounded delay, honouring both numeric and HTTP-date Retry-After."""
+    raw = clean_text((getattr(response, "headers", {}) or {}).get("Retry-After"))
+    if raw:
+        try:
+            delay = float(raw)
+        except ValueError:
+            try:
+                retry_at = email.utils.parsedate_to_datetime(raw)
+                delay = max(0.0, retry_at.timestamp() - time.time())
+            except (TypeError, ValueError, OverflowError):
+                delay = min(2.0 ** attempt, MAX_RETRY_DELAY)
+    else:
+        delay = min(2.0 ** attempt, MAX_RETRY_DELAY)
+    return min(max(delay, 0.0), MAX_RETRY_DELAY)
+
+
+def _get_with_rate_limit_retry(
+    url: str,
+    *,
+    params: dict[str, Any],
+    max_retries: int = DEFAULT_RETRIES,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> requests.Response:
+    """GET with bounded exponential backoff for temporary provider throttling."""
+    response = None
+    for attempt in range(max_retries + 1):
+        response = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+        if response.status_code not in (429, 500, 502, 503, 504):
+            response.raise_for_status()
+            return response
+        if attempt >= max_retries:
+            response.raise_for_status()
+        sleep_fn(_retry_delay(response, attempt))
+    assert response is not None
+    response.raise_for_status()
+    return response
 
 OUTPUT_COLUMNS = [
     "material",
@@ -566,20 +613,24 @@ def _extract_metadata_text(paper: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
-def search_openalex(material: str, max_results: int = 10) -> tuple[list[dict[str, Any]], str | None]:
-    """Retrieve scholarly work metadata from OpenAlex."""
+def search_openalex(
+    material: str,
+    max_results: int = 10,
+    max_retries: int = DEFAULT_RETRIES,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Retrieve scholarly work metadata from OpenAlex with bounded rate-limit retries."""
     try:
-        response = requests.get(
+        response = _get_with_rate_limit_retry(
             OPENALEX_URL,
             params={
                 "search": material,
                 "per-page": max_results,
                 "sort": "relevance_score:desc",
             },
-            headers=HEADERS,
-            timeout=TIMEOUT,
+            max_retries=max_retries,
+            sleep_fn=sleep_fn,
         )
-        response.raise_for_status()
 
         results = response.json().get("results", [])
         papers: list[dict[str, Any]] = []
@@ -653,7 +704,7 @@ def search_crossref(
     try:
         response = None
         for attempt in range(max_retries + 1):
-            response = requests.get(
+            response = _get_with_rate_limit_retry(
                 CROSSREF_URL,
                 params={
                     "query.bibliographic": material,
@@ -663,27 +714,9 @@ def search_crossref(
                         "URL,container-title,subject"
                     ),
                 },
-                headers=HEADERS,
-                timeout=TIMEOUT,
+                max_retries=max_retries,
+                sleep_fn=sleep_fn,
             )
-            if response.status_code in (429, 503):
-                retry_after_raw = clean_text((response.headers or {}).get("Retry-After"))
-                retry_delay: float | None = None
-                try:
-                    if retry_after_raw:
-                        retry_delay = float(retry_after_raw)
-                except ValueError:
-                    retry_delay = None
-
-                if attempt < max_retries and retry_delay is not None and 0.0 < retry_delay <= 2.0:
-                    sleep_fn(retry_delay)
-                    continue
-                return [], (
-                    f"Crossref rate-limited/unavailable (HTTP {response.status_code}"
-                    + (f"; Retry-After={retry_after_raw}s" if retry_after_raw else "")
-                    + ")."
-                )
-            response.raise_for_status()
             break
 
         if response is None:
