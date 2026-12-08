@@ -1206,6 +1206,12 @@ elif selected_page == "AI Research Discovery and Evidence":
                             f"({diag['excluded_count']} excluded as irrelevant)."
                         )
                     else:
+                        if diag.get("source_errors") and diag.get("retrieved_count", 0) == 0:
+                        st.warning(
+                            "Live scholarly services are temporarily unavailable or rate-limited. "
+                            "No live records were retrieved; your local literature corpus and Local RAG Q&A remain available."
+                        )
+                    else:
                         st.warning(NO_RELEVANT_EVIDENCE_MESSAGE)
                 except Exception as exc:
                     st.warning(f"Discovery failed gracefully: {exc}")
