@@ -1236,7 +1236,13 @@ elif selected_page == "AI Research Discovery and Evidence":
                 st.warning("Please enter a valid waste material name to search.")
             else:
                 try:
-                    diag = discover_research_with_diagnostics(\n                        search_mat.strip(),\n                        max_results=max_res,\n                        save_outputs=False,\n                        openalex_fn=_openalex_with_cache,\n                        crossref_fn=_crossref_with_cache,\n                    )
+                    diag = discover_research_with_diagnostics(
+                        search_mat.strip(),
+                        max_results=max_res,
+                        save_outputs=False,
+                        openalex_fn=_openalex_with_cache,
+                        crossref_fn=_crossref_with_cache,
+                    )
                     found = diag["relevant_records"]
                     st.session_state["live_discovery_records"] = found
                     st.session_state["live_discovery_material"] = diag["material"]
@@ -1248,17 +1254,11 @@ elif selected_page == "AI Research Discovery and Evidence":
                             f"validated {len(found)} material-relevant record(s) for '{diag['material']}' "
                             f"({diag['excluded_count']} excluded as irrelevant)."
                         )
-                    else:
-                        if diag.get("source_errors") and diag.get("retrieved_count", 0) == 0:
-                        st.warning(
-                            "Live scholarly services are temporarily unavailable or rate-limited. "
-                            "No live records were retrieved; your local literature corpus and Local RAG Q&A remain available."
-                        )
                     elif diag.get("source_errors") and diag.get("retrieved_count", 0) == 0:
                         st.warning(
                             "Live scholarly services are temporarily unavailable or rate-limited. "
-                            "No live records were retrieved. Wait briefly before retrying; the local "
-                            "literature corpus and Local RAG Q&A remain available."
+                            "No live records were retrieved. Wait for the provider cooldown before retrying; "
+                            "the local literature corpus and Local RAG Q&A remain available."
                         )
                     else:
                         st.warning(NO_RELEVANT_EVIDENCE_MESSAGE)
