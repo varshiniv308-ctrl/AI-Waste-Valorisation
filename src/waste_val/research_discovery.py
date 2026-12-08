@@ -79,12 +79,33 @@ def _get_with_rate_limit_retry(
         if response.status_code not in (429, 500, 502, 503, 504):
             response.raise_for_status()
             return response
+        retry_after_raw = clean_text((getattr(response, "headers", {}) or {}).get("Retry-After"))
+        delay = _retry_delay(response, attempt)
+        # Do not retry earlier than a provider's requested wait when it exceeds
+        # this request's bounded wait budget; report the cooldown to the caller.
+        if retry_after_raw and delay >= MAX_RETRY_DELAY and attempt < max_retries:
+            try:
+                requested_wait = float(retry_after_raw)
+            except ValueError:
+                try:
+                    retry_at = email.utils.parsedate_to_datetime(retry_after_raw)
+                    requested_wait = max(0.0, retry_at.timestamp() - time.time())
+                except (TypeError, ValueError, OverflowError):
+                    requested_wait = delay
+            if requested_wait > MAX_RETRY_DELAY:
+                raise requests.HTTPError(
+                    f"HTTP {response.status_code} (Retry-After={retry_after_raw}s); "
+                    "provider cooldown exceeds the automatic retry limit."
+                )
         if attempt >= max_retries:
-            response.raise_for_status()
-        sleep_fn(_retry_delay(response, attempt))
+            raise requests.HTTPError(
+                f"HTTP {response.status_code}"
+                + (f" (Retry-After={retry_after_raw}s)" if retry_after_raw else "")
+                + f" after {max_retries} retries."
+            )
+        sleep_fn(delay)
     assert response is not None
-    response.raise_for_status()
-    return response
+    raise requests.HTTPError("Request retry loop ended unexpectedly.")
 
 OUTPUT_COLUMNS = [
     "material",
