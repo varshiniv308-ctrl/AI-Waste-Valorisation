@@ -38,6 +38,7 @@ CROSSREF_URL = "https://api.crossref.org/works"
 # Set WASTE_RESEARCH_CONTACT_EMAIL in Streamlit Secrets or the environment.
 # A project contact helps scholarly providers identify requests from this app.
 CONTACT_EMAIL = os.getenv("WASTE_RESEARCH_CONTACT_EMAIL", "").strip()
+OPENALEX_API_KEY = os.getenv("OPENALEX_API_KEY", "").strip()
 USER_AGENT = "AI-Waste-Valorisation-Research/1.1"
 if CONTACT_EMAIL and "@" in CONTACT_EMAIL:
     USER_AGENT += f" (mailto:{CONTACT_EMAIL})"
@@ -46,6 +47,22 @@ HEADERS = {"User-Agent": USER_AGENT}
 TIMEOUT = 20
 DEFAULT_RETRIES = 2
 MAX_RETRY_DELAY = 20.0
+_PROVIDER_COOLDOWNS: dict[str, float] = {}
+
+
+def _requested_retry_after(response: requests.Response) -> float | None:
+    """Parse Retry-After as seconds or an HTTP date."""
+    raw = clean_text((getattr(response, "headers", {}) or {}).get("Retry-After"))
+    if not raw:
+        return None
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        try:
+            retry_at = email.utils.parsedate_to_datetime(raw)
+            return max(0.0, retry_at.timestamp() - time.time())
+        except (TypeError, ValueError, OverflowError):
+            return None
 
 
 def _retry_delay(response: requests.Response, attempt: int) -> float:
@@ -72,39 +89,42 @@ def _get_with_rate_limit_retry(
     max_retries: int = DEFAULT_RETRIES,
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> requests.Response:
-    """GET with bounded exponential backoff for temporary provider throttling."""
-    response = None
+    """GET with bounded backoff and a provider-wide in-process cooldown."""
+    cooldown_remaining = _PROVIDER_COOLDOWNS.get(url, 0.0) - time.monotonic()
+    if cooldown_remaining > 0:
+        raise requests.HTTPError(
+            f"HTTP 429 provider cooldown active; retry in about "
+            f"{int(cooldown_remaining) + 1} second(s)."
+        )
+
     for attempt in range(max_retries + 1):
         response = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
-        if response.status_code not in (429, 500, 502, 503, 504):
+        status = response.status_code
+        if status not in (429, 500, 502, 503, 504):
             response.raise_for_status()
+            _PROVIDER_COOLDOWNS.pop(url, None)
             return response
-        retry_after_raw = clean_text((getattr(response, "headers", {}) or {}).get("Retry-After"))
+
+        retry_after = _requested_retry_after(response)
         delay = _retry_delay(response, attempt)
-        # Do not retry earlier than a provider's requested wait when it exceeds
-        # this request's bounded wait budget; report the cooldown to the caller.
-        if retry_after_raw and delay >= MAX_RETRY_DELAY and attempt < max_retries:
-            try:
-                requested_wait = float(retry_after_raw)
-            except ValueError:
-                try:
-                    retry_at = email.utils.parsedate_to_datetime(retry_after_raw)
-                    requested_wait = max(0.0, retry_at.timestamp() - time.time())
-                except (TypeError, ValueError, OverflowError):
-                    requested_wait = delay
-            if requested_wait > MAX_RETRY_DELAY:
-                raise requests.HTTPError(
-                    f"HTTP {response.status_code} (Retry-After={retry_after_raw}s); "
-                    "provider cooldown exceeds the automatic retry limit."
-                )
-        if attempt >= max_retries:
+        if status in (429, 503):
+            # Retain a short local cooldown after throttling so repeated users'
+            # button clicks do not immediately hit the same provider again.
+            cooldown = retry_after if retry_after is not None else delay
+            _PROVIDER_COOLDOWNS[url] = time.monotonic() + max(cooldown, 1.0)
+
+        if retry_after is not None and retry_after > MAX_RETRY_DELAY:
             raise requests.HTTPError(
-                f"HTTP {response.status_code}"
-                + (f" (Retry-After={retry_after_raw}s)" if retry_after_raw else "")
-                + f" after {max_retries} retries."
+                f"HTTP {status} (Retry-After={retry_after:g}s); "
+                "provider cooldown exceeds the automatic retry limit."
+            )
+        if attempt >= max_retries:
+            retry_text = f" (Retry-After={retry_after:g}s)" if retry_after is not None else ""
+            raise requests.HTTPError(
+                f"HTTP {status}{retry_text} after {max_retries} retries."
             )
         sleep_fn(delay)
-    assert response is not None
+
     raise requests.HTTPError("Request retry loop ended unexpectedly.")
 
 OUTPUT_COLUMNS = [
@@ -642,13 +662,18 @@ def search_openalex(
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Retrieve scholarly work metadata from OpenAlex with bounded rate-limit retries."""
     try:
+        openalex_params: dict[str, Any] = {
+            "search": material,
+            "per-page": max_results,
+            "sort": "relevance_score:desc",
+        }
+        if OPENALEX_API_KEY:
+            openalex_params["api_key"] = OPENALEX_API_KEY
+        if CONTACT_EMAIL:
+            openalex_params["mailto"] = CONTACT_EMAIL
         response = _get_with_rate_limit_retry(
             OPENALEX_URL,
-            params={
-                "search": material,
-                "per-page": max_results,
-                "sort": "relevance_score:desc",
-            },
+            params=openalex_params,
             max_retries=max_retries,
             sleep_fn=sleep_fn,
         )
@@ -723,16 +748,19 @@ def search_crossref(
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Retrieve scholarly metadata from Crossref while respecting rate limits and Retry-After."""
     try:
+        crossref_params: dict[str, Any] = {
+            "query.bibliographic": material,
+            "rows": max_results,
+            "select": (
+                "title,author,published,DOI,type,abstract,"
+                "URL,container-title,subject"
+            ),
+        }
+        if CONTACT_EMAIL:
+            crossref_params["mailto"] = CONTACT_EMAIL
         response = _get_with_rate_limit_retry(
             CROSSREF_URL,
-            params={
-                "query.bibliographic": material,
-                "rows": max_results,
-                "select": (
-                    "title,author,published,DOI,type,abstract,"
-                    "URL,container-title,subject"
-                ),
-            },
+            params=crossref_params,
             max_retries=max_retries,
             sleep_fn=sleep_fn,
         )
