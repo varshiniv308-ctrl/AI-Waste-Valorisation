@@ -609,3 +609,28 @@ def test_openalex_stops_when_provider_cooldown_exceeds_retry_budget(monkeypatch:
     assert len(calls) == 1
     assert waits == []
     assert error is not None and "429" in error and "Retry-After=60s" in error
+
+def test_provider_cooldown_blocks_immediate_repeat_request(monkeypatch: pytest.MonkeyPatch) -> None:
+    from waste_val.research_discovery import (
+        OPENALEX_URL,
+        _PROVIDER_COOLDOWNS,
+        search_openalex,
+    )
+
+    _PROVIDER_COOLDOWNS.clear()
+    limited = MagicMock()
+    limited.status_code = 429
+    limited.headers = {"Retry-After": "60"}
+    calls: list[int] = []
+    monkeypatch.setattr(
+        "waste_val.research_discovery.requests.get",
+        lambda *a, **kw: (calls.append(1) or limited),
+    )
+    first_records, first_error = search_openalex("rice husk", max_results=5, max_retries=1)
+    second_records, second_error = search_openalex("rice husk", max_results=5, max_retries=1)
+
+    assert first_records == second_records == []
+    assert first_error is not None and "429" in first_error
+    assert second_error is not None and "cooldown active" in second_error
+    assert len(calls) == 1
+    _PROVIDER_COOLDOWNS.pop(OPENALEX_URL, None)
