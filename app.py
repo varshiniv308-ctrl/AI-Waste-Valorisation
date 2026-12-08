@@ -22,6 +22,14 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+# Streamlit Cloud secrets are not automatically exposed as environment variables.
+for _secret_name in ("WASTE_RESEARCH_CONTACT_EMAIL", "OPENALEX_API_KEY"):
+    try:
+        if _secret_name in st.secrets and st.secrets[_secret_name]:
+            os.environ[_secret_name] = str(st.secrets[_secret_name])
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parent
 SRC_DIR = ROOT / "src"
 if str(SRC_DIR) not in sys.path:
