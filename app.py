@@ -105,7 +105,6 @@ REPORT_DIR = ROOT / "reports"
 ANALYSIS_DIR = REPORT_DIR / "analysis"
 
 CATALOGUE_FILE = REPORT_DIR / "waste_material_catalogue.csv"
-EVIDENCE_FILE = REPORT_DIR / "material_evidence_extraction.json"
 ML_REPORT_FILE = REPORT_DIR / "ml_evaluation_report.json"
 ML_COMPARISON_FILE = REPORT_DIR / "ml_model_comparison.csv"
 ML_PREDICTIONS_FILE = REPORT_DIR / "ml_test_predictions.csv"
@@ -605,7 +604,6 @@ def _format_doi_url(doi_or_url: Any) -> str:
 
 _init_session_state()
 
-evidence_report = load_json(str(EVIDENCE_FILE))
 ml_report = load_json(str(ML_REPORT_FILE))
 ml_comparison = load_csv(str(ML_COMPARISON_FILE))
 ml_predictions = load_csv(str(ML_PREDICTIONS_FILE))
@@ -1193,10 +1191,10 @@ elif selected_page == "Experimental Analysis":
 elif selected_page == "AI Research Discovery and Evidence":
     render_page_header(
         "🧠 AI Research Discovery and Evidence",
-        "Live OpenAlex/Crossref discovery, local TF-IDF RAG evidence Q&A, and pre-extracted material evidence. Works offline without Gemini.",
+        "Live OpenAlex/Crossref discovery and local TF-IDF RAG evidence Q&A. Works offline without Gemini.",
     )
 
-    tab_disc, tab_rag, tab_ext = st.tabs(["Scholarly Discovery", "Local RAG Q&A", "Pre-Extracted Material Evidence"])
+    tab_disc, tab_rag = st.tabs(["Scholarly Discovery", "Local RAG Q&A"])
 
     with tab_disc:
         d1, d2 = st.columns([3, 1])
@@ -1411,35 +1409,6 @@ elif selected_page == "AI Research Discovery and Evidence":
                         st.write("**DOI / Link:** Unavailable")
                     st.write(item.supporting_passage)
                     st.caption(item.limitations_or_uncertainty)
-
-    with tab_ext:
-        if not isinstance(evidence_report, dict) or not evidence_report.get("results"):
-            st.warning("Material evidence extraction report is unavailable.")
-        else:
-            results_list = evidence_report["results"]
-            mat_names = [r.get("material", "") for r in results_list]
-            default_idx = mat_names.index(active_wi.material_name) if active_wi.material_name in mat_names else 0
-            sel_mat = st.selectbox("Select pre-extracted material", mat_names, index=default_idx)
-            sel_res = next((r for r in results_list if r.get("material") == sel_mat), None)
-            if sel_res:
-                st.markdown(
-                    f'<span class="badge-purple">{sel_res.get("overall_evidence_status")}</span> '
-                    f'<span class="badge-green">Extracted Items: {sel_res.get("total_evidence_items", 0)}</span>',
-                    unsafe_allow_html=True,
-                )
-                st.markdown("")
-                for dim in sel_res.get("research_dimensions", []):
-                    with st.expander(f"{dim.get('dimension')} ({dim.get('evidence_count', 0)} item(s))"):
-                        st.caption(dim.get("evidence_status", ""))
-                        for ev in dim.get("evidence", []):
-                            st.markdown(f"**{ev.get('document_title') or ev.get('source_document')}** — `{ev.get('evidence_level')}`")
-                            st.write(ev.get("finding", ""))
-                            doi_href = _format_doi_url(ev.get("doi"))
-                            if doi_href:
-                                st.markdown(f"DOI: [{ev.get('doi')}]({doi_href})")
-                            else:
-                                st.caption("DOI: Unavailable")
-
 
 # ==========================================================
 # 12. PAGE 7 — ML PREDICTION
