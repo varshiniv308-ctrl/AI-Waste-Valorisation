@@ -47,11 +47,19 @@ def test_all_pages_load_without_exceptions_and_catalogue_removed() -> None:
         assert len(at.exception) == 0, f"Page '{page}' raised exceptions: {at.exception}"
 
         if page == "Waste Input & Valorisation Pathways":
-            # Verify Available Properties dataframe separates Value & Unit cleanly
+            # The blank initial form intentionally has no Available Properties table.
+            # Submit a valid material first, then verify the populated table and ranking.
+            name_input = [ti for ti in at.text_input if ti.label == "Waste / Material Name *"][0]
+            name_input.set_value("Jackfruit rind")
+            moisture_input = [n for n in at.number_input if n.label == "Moisture (wt%)"][0]
+            moisture_input.set_value(72.0)
+            submit_btn = [b for b in at.button if b.label == "Validate & Rank Valorisation Pathways"][0]
+            submit_btn.click().run()
+
+            assert len(at.exception) == 0
             avail_df = at.dataframe[0].value
             assert list(avail_df.columns) == ["Property", "Value", "Unit"]
             assert all(avail_df["Value"].map(lambda x: isinstance(x, str)))
-            # Ranked pathways also appear directly on the homepage after validation
             assert at.session_state["decision_report"] is not None
             assert len(at.session_state["decision_report"]["ranked_comparison"]["comparison_table"]) == 10
 
@@ -109,8 +117,25 @@ def test_invalid_ml_input_blocks_prediction_and_valid_predicts() -> None:
     assert any("Prediction blocked" in msg for msg in err_msgs)
     assert not any("Predicted Hydrochar Yield" in m.label for m in at.metric)
 
-    c_input = [n for n in at.number_input if n.label == "C_B (wt%)"][0]
-    c_input.set_value(39.8)
+    # The HTC model requires all ten numeric features and a recognised feedstock
+    # category. Supplying carbon alone must not be treated as a valid prediction input.
+    values = {
+        "C_B (wt%)": 39.8,
+        "H_B (wt%)": 6.0,
+        "N_B (wt%)": 1.0,
+        "O_B (wt%)": 30.0,
+        "Ash_B (wt%)": 10.0,
+        "VM_B (wt%)": 70.0,
+        "FC_B (wt%)": 15.0,
+        "Biomass-to-Water Ratio (BW, 0.01-1.0)": 0.2,
+        "Temperature T (degC)": 250.0,
+        "Residence Time RT (min)": 60.0,
+    }
+    for label, value in values.items():
+        [n for n in at.number_input if n.label == label][0].set_value(value)
+    [ti for ti in at.text_input if ti.label == "Feedstock Name *"][0].set_value("Food waste sample")
+    [sb for sb in at.selectbox if sb.label == "Feedstock Category"][0].set_value("Food waste")
+
     submit_btn = [b for b in at.button if b.label == "Run Gated HTC Prediction"][0]
     submit_btn.click().run()
 
@@ -121,6 +146,11 @@ def test_invalid_ml_input_blocks_prediction_and_valid_predicts() -> None:
 def test_homepage_decision_support_zero_weight_fallback() -> None:
     at = AppTest.from_file(str(APP_PATH), default_timeout=60)
     at.run()
+
+    # Scoring controls are intentionally hidden until a valid material is entered.
+    [ti for ti in at.text_input if ti.label == "Waste / Material Name *"][0].set_value("Banana peel")
+    [n for n in at.number_input if n.label == "Moisture (wt%)"][0].set_value(86.7)
+    [b for b in at.button if b.label == "Validate & Rank Valorisation Pathways"][0].click().run()
 
     for sl in at.slider:
         sl.set_value(0.0)
