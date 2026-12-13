@@ -33,7 +33,7 @@ from waste_val.material_evidence_extraction import (
     _strip_non_research_lines,
     material_is_supported,
 )
-from waste_val.ml_pipeline import CATEGORICAL_FEATURES, NUMERIC_FEATURES
+from waste_val.ml_pipeline import CATEGORICAL_FEATURES, NUMERIC_FEATURES, run_experiment
 from waste_val.nanotechnology_assessment import (
     EVIDENCE_FILE as NANO_EVIDENCE_FILE,
     extract_dataset1_catalyst_records,
@@ -895,7 +895,38 @@ def _predict_htc_ml_gated(
         **feature_map,
     }])
 
-    model = joblib.load(model_path)
+    # A saved scikit-learn pipeline can become unreadable after the deployment
+    # environment upgrades Python/NumPy/scikit-learn. Rebuild it from the
+    # repository's source dataset in the active runtime, then load the fresh
+    # artifact. This keeps the ML failure isolated from the other app modules.
+    try:
+        model = joblib.load(model_path)
+    except Exception as load_error:
+        try:
+            run_experiment()
+            model = joblib.load(model_path)
+            # The retraining run writes fresh metrics for this exact runtime.
+            if ml_report_path.exists():
+                eval_meta = json.loads(ml_report_path.read_text(encoding="utf-8"))
+                selected_model = eval_meta.get("selected_model", selected_model)
+                for mr in eval_meta.get("model_results", []):
+                    if mr.get("model") == selected_model:
+                        r2_val = mr.get("R2")
+                        mae_val = mr.get("MAE")
+                        rmse_val = mr.get("RMSE")
+        except Exception as rebuild_error:
+            return {
+                "applicable": False,
+                "status": "ML model unavailable: saved model could not be loaded or rebuilt",
+                "predicted_yield_pct": None,
+                "provenance_tag": ProvenanceTag.ML_PREDICTION.value,
+                "warnings": [
+                    "The saved model was incompatible with the current deployment environment.",
+                    f"Automatic retraining also failed: {type(rebuild_error).__name__}: {rebuild_error}",
+                    "Other application modules remain available; check the deployment's ML dependencies and source dataset.",
+                ],
+            }
+
     pred = float(model.predict(row_df)[0])
 
     warnings = [
