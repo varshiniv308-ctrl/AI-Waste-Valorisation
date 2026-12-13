@@ -33,7 +33,14 @@ from waste_val.material_evidence_extraction import (
     _strip_non_research_lines,
     material_is_supported,
 )
-from waste_val.ml_pipeline import CATEGORICAL_FEATURES, NUMERIC_FEATURES
+from sklearn.pipeline import Pipeline
+from waste_val.ml_pipeline import (
+    CATEGORICAL_FEATURES,
+    NUMERIC_FEATURES,
+    build_models,
+    build_preprocessor,
+    load_dataset,
+)
 from waste_val.nanotechnology_assessment import (
     EVIDENCE_FILE as NANO_EVIDENCE_FILE,
     extract_dataset1_catalyst_records,
@@ -62,6 +69,37 @@ EXP_SUMMARY_FILE = REPORT_DIR / "analysis" / "experimental_analysis_summary.json
 EXTRACTION_REPORT_FILE = REPORT_DIR / "material_evidence_extraction.json"
 ML_REPORT_FILE = REPORT_DIR / "ml_evaluation_report.json"
 ML_MODEL_FILE = ROOT / "models" / "hydrochar_yield_model.joblib"
+
+# A joblib model is a Python pickle: scikit-learn does not guarantee that
+# estimators serialized by one version can be loaded by another. Streamlit
+# Cloud may use a different scikit-learn/Python build than the training PC.
+_RUNTIME_REBUILT_MODELS: dict[tuple[str, str, str], Any] = {}
+
+
+def _load_compatible_htc_model(model_path: Path, selected_model: str) -> tuple[Any, bool]:
+    """Load the saved estimator, rebuilding it from the curated training data if incompatible."""
+    try:
+        return joblib.load(model_path), False
+    except Exception:
+        cache_key = (str(model_path.resolve()), selected_model, np.__version__)
+        cached = _RUNTIME_REBUILT_MODELS.get(cache_key)
+        if cached is not None:
+            return cached, True
+
+        training_df, _ = load_dataset()
+        model_specs = build_models()
+        if selected_model not in model_specs or selected_model == "Dummy baseline":
+            selected_model = "Extra Trees"
+        estimator = model_specs[selected_model]
+        rebuilt = Pipeline([
+            ("preprocessor", build_preprocessor()),
+            ("model", estimator),
+        ])
+        feature_columns = CATEGORICAL_FEATURES + NUMERIC_FEATURES
+        rebuilt.fit(training_df[feature_columns], training_df["Yield_h"])
+        _RUNTIME_REBUILT_MODELS[cache_key] = rebuilt
+        return rebuilt, True
+
 
 # Training feature bounds observed in BIO4AFRICA Database_linked (usable rows = 474)
 HTC_ML_TRAINING_BOUNDS: dict[str, tuple[float, float]] = {
@@ -895,7 +933,7 @@ def _predict_htc_ml_gated(
         **feature_map,
     }])
 
-    model = joblib.load(model_path)
+    model, model_rebuilt_for_runtime = _load_compatible_htc_model(model_path, selected_model)
     pred = float(model.predict(row_df)[0])
 
     warnings = [
@@ -904,6 +942,12 @@ def _predict_htc_ml_gated(
         else f"ML Prediction ONLY — NOT experimentally verified ({selected_model}).",
         "Single GroupShuffleSplit evaluation (36 train / 10 test feedstock groups); generalisation to unseen feedstocks is limited.",
     ] + ood_warnings
+    if model_rebuilt_for_runtime:
+        warnings.append(
+            "The saved model file was incompatible with this deployment environment; "
+            "the same selected estimator was retrained in memory from the validated "
+            "BIO4AFRICA training records. No source dataset was modified."
+        )
 
     return {
         "applicable": True,
